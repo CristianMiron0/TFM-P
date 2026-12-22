@@ -7,7 +7,7 @@ Los datos no se versionan: se descargan o se generan. Solo están en el reposito
 Desde la raíz del repositorio, con las dependencias instaladas:
 
 ```bash
-python -m pallete.descargar                    # AESAN y las dos fuentes de recetas
+python -m pallete.descargar                    # AESAN, CIQUAL y las dos fuentes de recetas
 python -m pallete.descargar open_food_facts    # opcional: unos 1,6 GB
 python -m pallete.silver                       # genera data/silver/
 python -m pallete.base_datos                   # los carga en PostgreSQL y crea gold
@@ -19,6 +19,7 @@ BEDCA se genera con su cuaderno, porque necesita la copia autorizada del equipo 
 |---|---|---|---:|
 | `aesan_productos.csv` | un producto vendido en España en 2022 | `ean` | 29.573 |
 | `off_productos.csv` | un producto de Open Food Facts asociado a España | `ean` | 344.582 |
+| `ciqual_alimentos.csv` | un alimento genérico de CIQUAL | `codigo` | 3.185 |
 | `recetas.csv` | una receta | `receta_id` (`url` también es única) | 12.412 |
 | `receta_lineas.csv` | una línea de ingredientes de una receta | `receta_id` + `linea` | 74.782 |
 | `bedca_alimentos.csv` | un alimento genérico | `bedca_id` | 969 |
@@ -35,7 +36,7 @@ Son ficheros CSV que se editan a mano. Al cambiarlos, hay que repetir la carga.
 
 | Fichero en `data/reglas/` | Contenido |
 |---|---|
-| `alimentos.csv` | 333 alimentos genéricos: grupo, peso de una pieza, de un envase típico y de una taza (solo si no son los 200 g generales), alérgenos típicos, de qué alimento toma la nutrición y sinónimos separados por una barra vertical |
+| `alimentos.csv` | 333 alimentos genéricos: grupo, peso de una pieza, de un envase típico y de una taza (solo si no son los 200 g generales), alérgenos típicos, de qué alimento toma la mediana, su código en CIQUAL y sinónimos separados por una barra vertical |
 | `categorias.csv` | A qué grupo pertenece cada sección de la tienda, para los productos sin alimento. Columnas: sección, palabras que hacen cambiar la regla (expresión regular; vacía si vale para toda la sección) y grupo (vacío si con esas palabras no se puede saber) |
 | `unidades.csv` | 30 unidades de cocina, su peso aproximado y sus abreviaturas |
 | `alergenos.csv` | Los 14 alérgenos de declaración obligatoria y cómo los escribe Open Food Facts |
@@ -226,6 +227,24 @@ Desde la pagina de data de Open Food Fact (http://world.pro.openfoodfacts.org/da
 El archivo descargado ya se encuentra en formato .csv.gz. Tan solo será necesario colocarlo en la carpeta data/bronze sin hacer ninguna modificación adicional. No es necesario tener la extension .gz para operar.
 
 Las librerias necesarias se encuentrarn en el requeriments.txt. Una vez instaladas tan solo se ha de ejecutar en orden el Nootebook **openFoodFacts.ipynb** ubicado en la carpeta **notebooks**
+
+## CIQUAL - NUTRICIÓN DE ALIMENTOS GENÉRICOS
+
+- **Fuente:** ANSES (Agencia nacional francesa de seguridad sanitaria). *CIQUAL food composition table 2020*. [doi.org/10.5281/zenodo.4770202](https://doi.org/10.5281/zenodo.4770202).
+- **Licencia:** [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Permite usar y adaptar los datos citando la fuente e indicando los cambios.
+- **Obtención:** `python -m pallete.descargar ciqual`. El original queda en `data/bronze/ciqual_2020.xls`.
+- **Contenido:** 3.185 alimentos con sus nutrientes por 100 g, en inglés.
+
+Cambios que hace [silver_ciqual.py](../src/pallete/silver_ciqual.py):
+
+| En el original | En silver |
+|---|---|
+| Coma decimal | Punto decimal |
+| `-` | Vacío: no se sabe |
+| `traces` o `< 0,5` | 0: hay tan poco que el laboratorio no lo pudo medir |
+| Falta la energía, pero no los componentes | Se calcula y se marca en `energia_calculada` (784 alimentos) |
+| Grasa 0 sin dato de saturadas, o hidratos 0 sin dato de azúcares | 0: no puede haber |
+| El código 9621 repetido, la segunda vez vacío | Se quita la fila vacía |
 
 ## Alimentos BEDCA
 

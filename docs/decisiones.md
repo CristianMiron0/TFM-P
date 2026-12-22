@@ -38,9 +38,11 @@ Se puede medir por grupos de alimentos y no promete resultados físicos. Despué
 
 Une AESAN con Open Food Facts para traer alérgenos y Nutri-Score. Unir por nombre sería menos fiable, porque muchos productos de marcas distintas se llaman igual. Si falta Open Food Facts, el resto funciona.
 
-### La nutrición de un alimento es la mediana de sus productos
+### La nutrición de los alimentos frescos viene de CIQUAL
 
-Es una solución provisional hasta cargar BEDCA. Los alimentos con una mediana poco creíble se quedan sin dato.
+- **Por qué:** es una tabla oficial de alimentos genéricos con licencia abierta (CC BY 4.0), así que el proyecto se puede repetir y publicar. BEDCA es española, pero reserva sus derechos.
+- **Criterio:** el equivalente se elige a mano. Los elaborados siguen con la mediana de los productos vendidos en España, porque un chorizo o un tomate frito cambian de un país a otro. Una mediana poco creíble se descarta.
+- **Coste:** es francesa y está en inglés. Hay que revisar cada código nuevo.
 
 ### Un dato que falta se muestra como desconocido
 

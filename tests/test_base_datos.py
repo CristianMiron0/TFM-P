@@ -58,6 +58,33 @@ def test_sin_el_ingrediente_que_mas_pesa_no_hay_nutricion(conexion, tablas):
         (2, 0.83, None), (3, 0.83, 350)]
 
 
+def test_ciqual_manda_sobre_la_mediana_y_es_opcional(conexion, tablas):
+    with tablas["aesan_productos"].open("a", encoding="utf-8") as fichero:
+        for numero in range(3):
+            fichero.write(f"{8000000000000 + numero};ARROZ;;ARROZ;;C;S;1500;350;1;0.2;78;0;7;0;True\n")
+    consulta = """SELECT fuente, energia_kcal::int, productos::int FROM modelo.alimento_nutricion
+                  JOIN modelo.alimento USING (alimento_id) WHERE nombre = 'arroz'"""
+    codigos = {fila.split(";")[0]: fila.split(";")[7] for fila in
+               tablas["reglas_alimentos"].read_text(encoding="utf-8").splitlines()[1:]}
+    with tablas["ciqual_alimentos"].open("a", encoding="utf-8") as fichero:
+        for codigo in sorted(set(codigos.values()) - {""}):
+            energia = 111 if codigo == codigos["arroz"] else 5
+            fichero.write(f"{codigo};Nombre;g;{energia};1;0;20;0;2;1;0;False\n")
+    base_datos.construir(conexion, tablas)
+    assert filas(conexion, consulta) == [("CIQUAL", 111, None)]
+
+    tablas["ciqual_alimentos"].unlink()
+    base_datos.construir(conexion, tablas)
+    assert filas(conexion, consulta) == [("AESAN", 350, 4)]
+
+
+def test_un_codigo_de_ciqual_equivocado_detiene_la_carga(conexion, tablas):
+    with tablas["ciqual_alimentos"].open("a", encoding="utf-8") as fichero:
+        fichero.write("1;Otro;g;5;1;0;20;0;2;1;0;False\n")
+    with pytest.raises(ValueError, match="CIQUAL"):
+        base_datos.construir(conexion, tablas)
+
+
 def test_un_producto_es_una_fila_y_no_mezcla_etiquetas(conexion, tablas):
     base_datos.construir(conexion, tablas)
     assert filas(conexion, """SELECT nombre, energia_kcal::int, origen_nutricion,

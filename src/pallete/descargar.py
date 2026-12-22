@@ -1,7 +1,7 @@
 """Descarga los originales públicos en data/bronze/.
 
 Uso:
-    python -m pallete.descargar                     AESAN y las dos fuentes de recetas
+    python -m pallete.descargar                     AESAN, CIQUAL y las dos fuentes de recetas
     python -m pallete.descargar open_food_facts     solo Open Food Facts (unos 1,6 GB)
 
 BEDCA no está aquí porque su redistribución no está acreditada (ver data/README.md).
@@ -26,12 +26,16 @@ FUENTES = {
         "https://huggingface.co/datasets/somosnlp/RecetasDeLaAbuela/resolve/main/recetasdelaabuela.csv",
         rutas.RECETAS_ABUELA,
     ),
+    "ciqual": (
+        "https://zenodo.org/api/records/4770202/files/Table%20Ciqual%202020_ENG_2020%2007%2007.xls/content",
+        rutas.CIQUAL,
+    ),
     "open_food_facts": (
         "https://static.openfoodfacts.org/data/en.openfoodfacts.org.products.csv.gz",
         rutas.OPEN_FOOD_FACTS,
     ),
 }
-POR_DEFECTO = ["aesan", "recetas", "recetas_abuela"]
+POR_DEFECTO = ["aesan", "ciqual", "recetas", "recetas_abuela"]
 
 
 def descargar(nombre):

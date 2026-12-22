@@ -28,6 +28,9 @@ CSV = {
         f"{NUTRIENTES};nutricion_completa",
         f"{EAN_ARROZ};Arroz;;;;;;;a;1;300;1;0;1;0;1;0;True",
         f"{EAN_SIN_DATOS};Galleta;;;;;milk,gluten,kiwi;;d;1900;450;15;5;70;20;7;1;True"],
+    "ciqual_alimentos": [
+        "codigo;nombre;grupo;energia_kcal;grasa_g;saturadas_g;hidratos_g;azucares_g;"
+        "proteinas_g;fibra_g;alcohol_g;energia_calculada"],
     "recetas": [
         "receta_id;titulo;categoria;subcategoria;ingredientes_texto;pasos;url;minutos;"
         "comensales;ingredientes_separados",
