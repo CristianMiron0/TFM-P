@@ -53,3 +53,26 @@ def test_un_error_conserva_la_version_anterior(conexion, tablas):
     with pytest.raises(psycopg.errors.UniqueViolation):
         base_datos.construir(conexion, tablas)
     assert filas(conexion, "SELECT count(*) FROM gold.receta") == [(2,)]
+
+
+def test_el_grupo_sale_del_alimento_o_de_la_seccion(conexion, tablas):
+    productos = [
+        # nombre, denominación legal, sección, y después alimento, grupo y origen esperados
+        ("YOGUR DE LIMON", "YOGUR SABOR A LIMÓN", "Yogures (con sabores, líquido, con frutas, "
+         "azucarados, naturales, griego)", None, "lacteo", "categoría"),
+        ("YOGUR VEGETAL", "ESPECIALIDAD DE SOJA", "Yogures (con sabores, líquido, con frutas, "
+         "azucarados, naturales, griego)", None, None, None),
+        ("LECHE", "SALCHICHAS CON LECHE", "Productos cárnicos cocidos", None, "carne", "categoría"),
+        ("SALCHICHA", "PREPARADO VEGETAL", "Alternativa vegetal", None, None, None),
+        ("BOTE", "GARBANZOS", "Legumbres cocidas", "garbanzo cocido", "legumbre", "alimento"),
+        ("BOLSA", "GARBANZOS", "Legumbres secas", "garbanzo seco", "legumbre", "alimento"),
+        ("CHIPIRON", "CHIPIRONES EN TINTA", "Conservas de pescado", None, "marisco", "categoría"),
+    ]
+    with tablas["aesan_productos"].open("a", encoding="utf-8") as fichero:
+        for numero, (nombre, denominacion, seccion, *_) in enumerate(productos):
+            fichero.write(f"{8000000000000 + numero};{nombre};;{denominacion};;C;{seccion};"
+                          ";;;;;;;;False\n")
+    base_datos.construir(conexion, tablas)
+    assert filas(conexion, """SELECT nombre, alimento, grupo, origen_grupo FROM gold.producto
+                              WHERE ean LIKE '80000%' ORDER BY ean""") == [
+        (nombre, *esperado) for nombre, _, _, *esperado in productos]

@@ -34,6 +34,7 @@ erDiagram
         text ean PK
         text nombre
         integer alimento_id FK
+        text grupo
         numeric energia_kcal
     }
     producto_alergeno {
@@ -66,7 +67,7 @@ El diagrama muestra el esquema `modelo`. `unidad_alias` no aparece porque solo t
 | Receta y línea | uno a muchos | Clave formada por receta y número de línea |
 | Producto y alérgeno | uno a muchos | En gold se agrupan en una lista antes de unir |
 
-Recetas y productos no se unen entre sí directamente. Sería una relación de muchos a muchos: 887 líneas con «patata» por 117 productos que son patatas darían más de 100.000 filas. Se pasa siempre por `alimento`.
+Recetas y productos no se unen entre sí directamente. Sería una relación de muchos a muchos: 889 líneas con «patata» por 115 productos que son patatas darían más de 100.000 filas. Se pasa siempre por `alimento`.
 
 **Normalización.** `modelo` guarda cada dato una sola vez, y así la base puede vigilar las relaciones. `gold` repite a propósito el nombre del alimento o el grupo, para que la web y los análisis lean una tabla sin hacer uniones.
 
@@ -84,7 +85,9 @@ En las tres tablas, un valor vacío (`NULL`) significa «no lo sabemos». Nunca 
 | `nombre` | texto | Nombre comercial o, si falta, denominación legal | no | AESAN |
 | `marca` | texto | Marca | sí | AESAN |
 | `categoria`, `subcategoria` | texto | Clasificación del producto | no | AESAN |
-| `alimento_id`, `alimento`, `grupo` | entero, texto | Alimento genérico al que equivale | sí | Reglas del equipo |
+| `alimento_id`, `alimento` | entero, texto | Alimento genérico al que equivale | sí | Reglas del equipo |
+| `grupo` | texto | Grupo de alimentos | sí | Reglas del equipo |
+| `origen_grupo` | texto | `alimento`: el grupo es el de su alimento. `categoría`: sale de la sección de la tienda | sí, si no hay grupo | Calculado |
 | `energia_kcal` | número | kcal por 100 g o 100 ml | sí | La etiqueta que indique `origen_nutricion` |
 | `grasa_g`, `saturadas_g`, `hidratos_g`, `azucares_g`, `proteinas_g`, `sal_g` | número | Gramos por 100 g o 100 ml | sí | Igual que la energía |
 | `origen_nutricion` | texto | `AESAN` u `Open Food Facts`; nunca se mezclan en un producto | sí | Calculado |

@@ -42,15 +42,16 @@ Con el servidor en marcha, <http://localhost:8000/docs> permite probarla.
 
 1. Se descartan las que no caben en el tiempo. Con una alergia, también las que contienen el alérgeno y las que tienen algún ingrediente sin reconocer.
 2. Cada receta suma la parte de sus ingredientes que ya está en la cesta. Con 2 de 4, 0,5 puntos.
-3. El objetivo suma puntos extra. «Comer más variado» da 0,05 por cada grupo de alimentos nuevo.
+3. El objetivo suma puntos extra. «Comer más variado» da 0,05 por cada grupo de alimentos que aún no está en la cesta.
 
-Añadir «perder peso» o «ganar músculo» será otra línea en `OBJETIVOS`, dentro de [recomendar.py](../src/pallete/web/recomendar.py). Antes hay que acordar su regla, y solo podrá usar recetas con nutrición: hoy, 2.198 de 6.386.
+Añadir «perder peso» o «ganar músculo» será otra línea en `OBJETIVOS`, dentro de [recomendar.py](../src/pallete/web/recomendar.py). Antes hay que acordar su regla, y solo podrá usar recetas con nutrición: hoy, 2.282 de 6.386.
 
 Esta regla será la referencia que los modelos de la actividad 4 tendrán que superar.
 
 ## Qué falta
 
 - **La nutrición de toda la cesta.** El catálogo no dice cuánto pesa cada envase. Por ahora se ve por 100 g en cada producto.
-- **Solo el 18 % de los productos tiene grupo de alimentos.** Los demás no colorean la paleta ni sirven para buscar recetas.
+- **La mitad de los productos no colorea la paleta.** El 73 % tiene grupo, pero dulces, salsas y grasas no tienen color a propósito: queda un 52 %. Los platos preparados y las bebidas siguen sin grupo.
+- **Solo el 24 % sirve para buscar recetas**, porque para eso hay que saber qué alimento es. La pantalla de la cesta lo avisa.
 - **Las recetas muy cortas salen arriba.** Una de un solo ingrediente que ya se tiene queda la primera.
 - Alternativas opcionales, preferencias, consejos y varios perfiles por hogar.

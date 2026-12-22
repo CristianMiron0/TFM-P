@@ -36,6 +36,13 @@ FROM (VALUES
      (SELECT count(*) FROM gold.receta
       WHERE apta_mvp AND (minutos IS NULL OR comensales IS NULL OR ingredientes = 0))),
 
+    ('grupo distinto del de su alimento',
+     (SELECT count(*) FROM gold.producto AS p JOIN modelo.alimento AS a USING (alimento_id)
+      WHERE p.grupo IS DISTINCT FROM a.grupo OR p.origen_grupo <> 'alimento')),
+    ('reglas de categoría con un grupo que no existe',
+     (SELECT count(*) FROM silver.reglas_categorias
+      WHERE grupo NOT IN (SELECT grupo FROM modelo.alimento))),
+
     -- Rangos.
     ('productos con nutrientes imposibles',
      (SELECT count(*) FROM gold.producto
@@ -74,23 +81,26 @@ FROM (
     SELECT 4, 'productos asociados a un alimento', count(alimento_id), count(*)
     FROM gold.producto
     UNION ALL
-    SELECT 5, 'alimentos con nutrición', count(n.alimento_id), count(*)
+    SELECT 5, 'productos con grupo de alimentos', count(grupo), count(*)
+    FROM gold.producto
+    UNION ALL
+    SELECT 6, 'alimentos con nutrición', count(n.alimento_id), count(*)
     FROM modelo.alimento LEFT JOIN modelo.alimento_nutricion AS n USING (alimento_id)
     UNION ALL
-    SELECT 6, 'líneas de receta con alimento', count(alimento_id), count(*)
+    SELECT 7, 'líneas de receta con alimento', count(alimento_id), count(*)
     FROM gold.receta_ingrediente
     UNION ALL
-    SELECT 7, 'líneas de receta con alimento y gramos',
+    SELECT 8, 'líneas de receta con alimento y gramos',
            count(*) FILTER (WHERE alimento_id IS NOT NULL AND gramos IS NOT NULL), count(*)
     FROM gold.receta_ingrediente
     UNION ALL
-    SELECT 8, 'recetas aptas para la primera versión',
+    SELECT 9, 'recetas aptas para la primera versión',
            count(*) FILTER (WHERE apta_mvp), count(*) FROM gold.receta
     UNION ALL
-    SELECT 9, 'recetas aptas con nutrición por ración',
+    SELECT 10, 'recetas aptas con nutrición por ración',
            count(kcal_racion), count(*) FROM gold.receta WHERE apta_mvp
     UNION ALL
-    SELECT 10, 'recetas aptas con todos los ingredientes reconocidos',
+    SELECT 11, 'recetas aptas con todos los ingredientes reconocidos',
            count(*) FILTER (WHERE alergenos_revisados), count(*) FROM gold.receta WHERE apta_mvp
 ) AS t
 ORDER BY orden;

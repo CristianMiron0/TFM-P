@@ -35,7 +35,8 @@ Son ficheros CSV que se editan a mano. Al cambiarlos, hay que repetir la carga.
 
 | Fichero en `data/reglas/` | Contenido |
 |---|---|
-| `alimentos.csv` | 240 alimentos genéricos: grupo, peso de una pieza, alérgenos típicos, de qué alimento toma la nutrición y sinónimos separados por una barra vertical |
+| `alimentos.csv` | 277 alimentos genéricos: grupo, peso de una pieza, alérgenos típicos, de qué alimento toma la nutrición y sinónimos separados por una barra vertical |
+| `categorias.csv` | A qué grupo pertenece cada sección de la tienda, para los productos sin alimento. Columnas: sección, palabras que hacen cambiar la regla (expresión regular; vacía si vale para toda la sección) y grupo (vacío si con esas palabras no se puede saber) |
 | `unidades.csv` | 25 unidades de cocina, su peso aproximado y sus abreviaturas |
 | `alergenos.csv` | Los 14 alérgenos de declaración obligatoria y cómo los escribe Open Food Facts |
 

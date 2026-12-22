@@ -1,8 +1,9 @@
 import { buscarGrupo, el, nombresAlergenos, numero, pedir, porId } from "./comun.js";
 import { alimentosDisponibles, leer } from "./estado.js";
 
-const { minutos, alergias, objetivo } = leer();
+const { minutos, alergias, objetivo, cesta } = leer();
 const alimentos = alimentosDisponibles();
+const grupos = [...new Set(cesta.map((a) => a.grupo).filter(Boolean))];
 
 function tarjeta(receta) {
   const total = receta.tengo.length + receta.faltan.length;
@@ -27,7 +28,7 @@ if (!alimentos.length) {
 } else {
   porId("estado").textContent = "Buscando recetas…";
   try {
-    const recetas = await pedir("/api/recetas", { alimentos, minutos, alergias, objetivo });
+    const recetas = await pedir("/api/recetas", { alimentos, grupos, minutos, alergias, objetivo });
     porId("recetas").replaceChildren(...recetas.map(tarjeta));
     if (!recetas.length) {
       porId("estado").textContent = "No hay recetas con estos criterios. Prueba con más tiempo o más ingredientes.";

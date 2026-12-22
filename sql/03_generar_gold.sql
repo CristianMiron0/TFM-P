@@ -4,7 +4,7 @@
 -- Una fila por producto de la tienda (código de barras). Nutrientes por 100 g o 100 ml.
 CREATE TABLE gold.producto AS
 SELECT p.ean, p.nombre, p.marca, p.categoria, p.subcategoria,
-       p.alimento_id, a.nombre AS alimento, a.grupo,
+       p.alimento_id, a.nombre AS alimento, p.grupo, p.origen_grupo,
        p.energia_kcal, p.grasa_g, p.saturadas_g, p.hidratos_g, p.azucares_g,
        p.proteinas_g, p.sal_g, p.origen_nutricion,
        p.nutriscore,

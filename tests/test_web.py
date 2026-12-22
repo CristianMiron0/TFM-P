@@ -57,6 +57,12 @@ def test_el_objetivo_cambia_el_orden_pero_no_las_recetas():
     assert orden == {"ninguno": [1, 2], "variedad": [2, 1]}
 
 
+def test_un_grupo_que_ya_esta_en_la_cesta_no_es_nuevo():
+    recetas = [receta(1, ingrediente("arroz", "cereal"), ingrediente("queso", "lacteo"))]
+    assert proponer(recetas, ["arroz"])[0]["grupos_nuevos"] == ["lacteo"]
+    assert proponer(recetas, ["arroz"], grupos=["lacteo"])[0]["grupos_nuevos"] == []
+
+
 def test_separar_pasos_no_corta_en_otros_numeros():
     assert separar_pasos("1- Mezcla a velocidad 8.2- Hornea 10-12 minutos.") == [
         "Mezcla a velocidad 8.", "Hornea 10-12 minutos."]

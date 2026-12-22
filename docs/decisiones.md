@@ -24,9 +24,15 @@ Se puede medir por grupos de alimentos y no promete resultados físicos. Despué
 
 ### Recetas y productos se unen por el nombre del alimento
 
-- **Por qué:** las recetas no tienen códigos de barras. Los dos lados apuntan a una lista propia de 240 alimentos genéricos.
+- **Por qué:** las recetas no tienen códigos de barras. Los dos lados apuntan a una lista propia de 277 alimentos genéricos.
 - **Criterio:** los nombres deben coincidir enteros, sin acentos, plurales ni adjetivos. Una línea sin reconocer se ve; una mal relacionada puede ocultar un alérgeno.
-- **Coste:** queda sin reconocer el 21 % de las líneas. Se mejora añadiendo sinónimos a `data/reglas/alimentos.csv`.
+- **Coste:** queda sin reconocer el 20 % de las líneas. Se mejora añadiendo sinónimos a `data/reglas/alimentos.csv`.
+
+### El grupo de un producto puede salir de su sección en la tienda
+
+- **Por qué:** un yogur de limón no es ingrediente de ninguna receta, pero sí es un lácteo. Exigir un alimento dejaba sin grupo al 82 % de los productos.
+- **Criterio:** primero cuenta el alimento y después la sección, según `data/reglas/categorias.csv`. Ante la duda (un cóctel de frutos secos y maíz, un yogur de soja), se queda vacío. `origen_grupo` dice de dónde salió.
+- **Límite:** el grupo sirve para medir variedad. Para buscar recetas o alérgenos hace falta el alimento.
 
 ### El código de barras solo completa productos, y es opcional
 

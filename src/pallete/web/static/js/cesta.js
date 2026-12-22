@@ -44,6 +44,9 @@ function pintar() {
   const sinGrupo = cesta.filter((a) => !buscarGrupo(a.grupo)).length;
   porId("sin-grupo").textContent = sinGrupo
     ? `${sinGrupo} ${sinGrupo === 1 ? "producto no pertenece" : "productos no pertenecen"} a uno de estos grupos o aún no lo sabemos.` : "";
+  const sinAlimento = cesta.filter((a) => !a.alimento).length;
+  porId("sin-alimento").textContent = sinAlimento
+    ? `${sinAlimento} ${sinAlimento === 1 ? "producto no se usa" : "productos no se usan"} para buscar recetas: no sabemos a qué ingrediente ${sinAlimento === 1 ? "equivale" : "equivalen"}.` : "";
   porId("ir-a-recetas").hidden = !cesta.length;
   pintarCesta(pintar);
   pintarResultados();

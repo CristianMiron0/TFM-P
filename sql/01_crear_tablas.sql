@@ -46,6 +46,13 @@ CREATE TABLE silver.reglas_alimentos (
     alias text
 );
 
+CREATE TABLE silver.reglas_categorias (
+    subcategoria text NOT NULL,
+    contiene text,  -- expresión regular sobre el nombre; vacía, la regla vale para todos
+    grupo text,     -- vacío: con esas palabras no se puede saber
+    UNIQUE NULLS NOT DISTINCT (subcategoria, contiene)
+);
+
 CREATE TABLE silver.reglas_unidades (
     unidad text PRIMARY KEY, gramos numeric, alias text NOT NULL
 );
@@ -90,6 +97,8 @@ CREATE TABLE modelo.producto (
     categoria text NOT NULL,
     subcategoria text NOT NULL,
     alimento_id integer REFERENCES modelo.alimento,
+    grupo text,
+    origen_grupo text CHECK (origen_grupo IN ('alimento', 'categoría')),
     nutriscore text CHECK (nutriscore IN ('a', 'b', 'c', 'd', 'e')),
     origen_nutricion text CHECK (origen_nutricion IN ('AESAN', 'Open Food Facts')),
     energia_kcal numeric CHECK (energia_kcal BETWEEN 0 AND 950),
@@ -98,7 +107,8 @@ CREATE TABLE modelo.producto (
     hidratos_g numeric CHECK (hidratos_g BETWEEN 0 AND 100),
     azucares_g numeric CHECK (azucares_g BETWEEN 0 AND 100),
     proteinas_g numeric CHECK (proteinas_g BETWEEN 0 AND 100),
-    sal_g numeric CHECK (sal_g BETWEEN 0 AND 100)
+    sal_g numeric CHECK (sal_g BETWEEN 0 AND 100),
+    CHECK ((grupo IS NULL) = (origen_grupo IS NULL))
 );
 
 CREATE TABLE modelo.producto_alergeno (
