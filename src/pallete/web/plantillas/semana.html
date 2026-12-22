@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block titulo %}Mi semana · Pallete{% endblock %}
+{% block contenido %}
+<h1>Mi semana</h1>
+<div class="dos-columnas">
+  <section aria-labelledby="titulo-elegidas">
+    <h2 id="titulo-elegidas">Recetas elegidas</h2>
+    <ul class="lista" id="elegidas"></ul>
+    <p id="semana-vacia" class="vacio">Aún no has elegido ninguna. <a href="/recetas">Ver recetas</a></p>
+  </section>
+  <section aria-labelledby="titulo-compra">
+    <h2 id="titulo-compra">Lista de la compra</h2>
+    <ul class="lista" id="cesta"></ul>
+    <p id="cesta-vacia" class="vacio">La cesta está vacía. <a href="/cesta">Añadir productos</a></p>
+  </section>
+</div>
+{% endblock %}

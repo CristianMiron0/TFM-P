@@ -1,0 +1,598 @@
+{
+ "aviso": "Datos inventados para probar la web sin base de datos. No describen productos ni recetas reales.",
+ "productos": [
+  {
+   "nombre": "Garbanzos cocidos",
+   "alimento": "garbanzo cocido",
+   "grupo": "legumbre",
+   "energia_kcal": 110,
+   "grasa_g": 2,
+   "saturadas_g": 0.3,
+   "hidratos_g": 15,
+   "azucares_g": 0.5,
+   "proteinas_g": 6,
+   "sal_g": 0.5,
+   "nutriscore": "a",
+   "alergenos_declarados": null,
+   "ean": "2000000000015",
+   "marca": "Marca de ejemplo"
+  },
+  {
+   "nombre": "Almejas congeladas",
+   "alimento": "almeja",
+   "grupo": "marisco",
+   "energia_kcal": 60,
+   "grasa_g": 1,
+   "saturadas_g": 0.2,
+   "hidratos_g": 2,
+   "azucares_g": 0,
+   "proteinas_g": 11,
+   "sal_g": 1,
+   "nutriscore": null,
+   "alergenos_declarados": [
+    "moluscos"
+   ],
+   "ean": "2000000000022",
+   "marca": "Marca de ejemplo"
+  },
+  {
+   "nombre": "Cebollas",
+   "alimento": "cebolla",
+   "grupo": "verdura",
+   "energia_kcal": 40,
+   "grasa_g": 0.2,
+   "saturadas_g": 0,
+   "hidratos_g": 8,
+   "azucares_g": 5,
+   "proteinas_g": 1,
+   "sal_g": 0,
+   "nutriscore": "a",
+   "alergenos_declarados": null,
+   "ean": "2000000000039",
+   "marca": "Marca de ejemplo"
+  },
+  {
+   "nombre": "Ajos",
+   "alimento": "ajo",
+   "grupo": "verdura",
+   "energia_kcal": 110,
+   "grasa_g": 0.2,
+   "saturadas_g": 0,
+   "hidratos_g": 20,
+   "azucares_g": 1,
+   "proteinas_g": 5,
+   "sal_g": 0,
+   "nutriscore": null,
+   "alergenos_declarados": null,
+   "ean": "2000000000046",
+   "marca": "Marca de ejemplo"
+  },
+  {
+   "nombre": "Tomate triturado",
+   "alimento": "tomate triturado",
+   "grupo": "verdura",
+   "energia_kcal": 24,
+   "grasa_g": 0.2,
+   "saturadas_g": 0,
+   "hidratos_g": 4,
+   "azucares_g": 4,
+   "proteinas_g": 1,
+   "sal_g": 0.3,
+   "nutriscore": "a",
+   "alergenos_declarados": null,
+   "ean": "2000000000053",
+   "marca": "Marca de ejemplo"
+  },
+  {
+   "nombre": "Espaguetis",
+   "alimento": "pasta",
+   "grupo": "cereal",
+   "energia_kcal": 350,
+   "grasa_g": 1.5,
+   "saturadas_g": 0.3,
+   "hidratos_g": 70,
+   "azucares_g": 3,
+   "proteinas_g": 12,
+   "sal_g": 0,
+   "nutriscore": "a",
+   "alergenos_declarados": [
+    "gluten"
+   ],
+   "ean": "2000000000060",
+   "marca": "Marca de ejemplo"
+  },
+  {
+   "nombre": "Atún en aceite de oliva",
+   "alimento": "atún en conserva",
+   "grupo": "pescado",
+   "energia_kcal": 200,
+   "grasa_g": 11,
+   "saturadas_g": 1.7,
+   "hidratos_g": 0,
+   "azucares_g": 0,
+   "proteinas_g": 25,
+   "sal_g": 1,
+   "nutriscore": "c",
+   "alergenos_declarados": [
+    "pescado"
+   ],
+   "ean": "2000000000077",
+   "marca": "Marca de ejemplo"
+  },
+  {
+   "nombre": "Huevos camperos",
+   "alimento": "huevo",
+   "grupo": "huevo",
+   "energia_kcal": 140,
+   "grasa_g": 10,
+   "saturadas_g": 3,
+   "hidratos_g": 0.5,
+   "azucares_g": 0.5,
+   "proteinas_g": 12.5,
+   "sal_g": 0.4,
+   "nutriscore": null,
+   "alergenos_declarados": [
+    "huevo"
+   ],
+   "ean": "2000000000084",
+   "marca": "Marca de ejemplo"
+  },
+  {
+   "nombre": "Patatas",
+   "alimento": "patata",
+   "grupo": "tuberculo",
+   "energia_kcal": 75,
+   "grasa_g": 0.1,
+   "saturadas_g": 0,
+   "hidratos_g": 16,
+   "azucares_g": 1,
+   "proteinas_g": 2,
+   "sal_g": 0,
+   "nutriscore": "a",
+   "alergenos_declarados": null,
+   "ean": "2000000000091",
+   "marca": "Marca de ejemplo"
+  },
+  {
+   "nombre": "Aceite de oliva virgen extra",
+   "alimento": "aceite de oliva",
+   "grupo": "grasa",
+   "energia_kcal": 900,
+   "grasa_g": 100,
+   "saturadas_g": 14,
+   "hidratos_g": 0,
+   "azucares_g": 0,
+   "proteinas_g": 0,
+   "sal_g": 0,
+   "nutriscore": null,
+   "alergenos_declarados": null,
+   "ean": "2000000000107",
+   "marca": "Marca de ejemplo"
+  },
+  {
+   "nombre": "Yogur natural",
+   "alimento": "yogur natural",
+   "grupo": "lacteo",
+   "energia_kcal": 60,
+   "grasa_g": 3,
+   "saturadas_g": 2,
+   "hidratos_g": 4.5,
+   "azucares_g": 4.5,
+   "proteinas_g": 3.5,
+   "sal_g": 0.1,
+   "nutriscore": "b",
+   "alergenos_declarados": [
+    "leche"
+   ],
+   "ean": "2000000000114",
+   "marca": "Marca de ejemplo"
+  },
+  {
+   "nombre": "Plátanos",
+   "alimento": "plátano",
+   "grupo": "fruta",
+   "energia_kcal": 90,
+   "grasa_g": 0.3,
+   "saturadas_g": 0.1,
+   "hidratos_g": 20,
+   "azucares_g": 17,
+   "proteinas_g": 1.2,
+   "sal_g": 0,
+   "nutriscore": null,
+   "alergenos_declarados": null,
+   "ean": "2000000000121",
+   "marca": "Marca de ejemplo"
+  },
+  {
+   "nombre": "Nueces peladas",
+   "alimento": "nuez",
+   "grupo": "fruto seco",
+   "energia_kcal": 670,
+   "grasa_g": 64,
+   "saturadas_g": 6,
+   "hidratos_g": 7,
+   "azucares_g": 3,
+   "proteinas_g": 15,
+   "sal_g": 0,
+   "nutriscore": null,
+   "alergenos_declarados": [
+    "frutos secos"
+   ],
+   "ean": "2000000000138",
+   "marca": "Marca de ejemplo"
+  },
+  {
+   "nombre": "Barrita de chocolate con caramelo",
+   "alimento": null,
+   "grupo": null,
+   "energia_kcal": 450,
+   "grasa_g": 17,
+   "saturadas_g": 8,
+   "hidratos_g": 69,
+   "azucares_g": 60,
+   "proteinas_g": 4,
+   "sal_g": 0.4,
+   "nutriscore": "e",
+   "alergenos_declarados": [
+    "leche",
+    "soja"
+   ],
+   "ean": "2000000000145",
+   "marca": "Marca de ejemplo"
+  },
+  {
+   "nombre": "Lentejas cocidas",
+   "alimento": "lenteja cocida",
+   "grupo": "legumbre",
+   "energia_kcal": 95,
+   "grasa_g": 0.5,
+   "saturadas_g": 0.1,
+   "hidratos_g": 14,
+   "azucares_g": 0.5,
+   "proteinas_g": 7,
+   "sal_g": 0.5,
+   "nutriscore": "a",
+   "alergenos_declarados": null,
+   "ean": "2000000000152",
+   "marca": "Marca de ejemplo"
+  }
+ ],
+ "recetas": [
+  {
+   "receta_id": 1,
+   "titulo": "Garbanzos a la marinera",
+   "categoria": "Legumbres",
+   "minutos": 35,
+   "comensales": 4,
+   "kcal_racion": 276,
+   "grasa_racion_g": 10.3,
+   "saturadas_racion_g": 1.5,
+   "hidratos_racion_g": 28.3,
+   "azucares_racion_g": 2.7,
+   "proteinas_racion_g": 20.8,
+   "alergenos_detectados": [
+    "moluscos"
+   ],
+   "alergenos_revisados": true,
+   "url": "https://example.com/receta-de-ejemplo",
+   "pasos": "1- Pica la cebolla y el ajo, y sofríelos en el aceite.2- Añade las almejas y tapa hasta que se abran.3- Incorpora los garbanzos y cocina 10 minutos.4- Sirve con perejil picado.",
+   "ingredientes": [
+    {
+     "texto": "600 g de garbanzos cocidos",
+     "alimento": "garbanzo cocido",
+     "grupo": "legumbre",
+     "gramos_por_persona": 150,
+     "es_basico": false
+    },
+    {
+     "texto": "400 g de almejas",
+     "alimento": "almeja",
+     "grupo": "marisco",
+     "gramos_por_persona": 100,
+     "es_basico": false
+    },
+    {
+     "texto": "1 cebolla",
+     "alimento": "cebolla",
+     "grupo": "verdura",
+     "gramos_por_persona": 37.5,
+     "es_basico": false
+    },
+    {
+     "texto": "2 dientes de ajo",
+     "alimento": "ajo",
+     "grupo": "verdura",
+     "gramos_por_persona": 2.5,
+     "es_basico": false
+    },
+    {
+     "texto": "2 cucharadas de aceite de oliva",
+     "alimento": "aceite de oliva",
+     "grupo": "grasa",
+     "gramos_por_persona": 6,
+     "es_basico": false
+    },
+    {
+     "texto": "Perejil fresco",
+     "alimento": "perejil",
+     "grupo": "hierba",
+     "gramos_por_persona": null,
+     "es_basico": true
+    },
+    {
+     "texto": "Sal al gusto",
+     "alimento": "sal",
+     "grupo": "basico",
+     "gramos_por_persona": null,
+     "es_basico": true
+    }
+   ]
+  },
+  {
+   "receta_id": 2,
+   "titulo": "Espaguetis con tomate y atún",
+   "categoria": "Pasta",
+   "minutos": 20,
+   "comensales": 2,
+   "kcal_racion": 535,
+   "grasa_racion_g": 12.2,
+   "saturadas_racion_g": 1.9,
+   "hidratos_racion_g": 74.5,
+   "azucares_racion_g": 7,
+   "proteinas_racion_g": 23.1,
+   "alergenos_detectados": [
+    "gluten",
+    "pescado"
+   ],
+   "alergenos_revisados": true,
+   "url": "https://example.com/receta-de-ejemplo",
+   "pasos": "1- Cuece los espaguetis.2- Dora el ajo y añade el tomate. Cocina 8 minutos.3- Mezcla la pasta, la salsa y el atún.",
+   "ingredientes": [
+    {
+     "texto": "200 g de espaguetis",
+     "alimento": "pasta",
+     "grupo": "cereal",
+     "gramos_por_persona": 100,
+     "es_basico": false
+    },
+    {
+     "texto": "200 g de tomate triturado",
+     "alimento": "tomate triturado",
+     "grupo": "verdura",
+     "gramos_por_persona": 100,
+     "es_basico": false
+    },
+    {
+     "texto": "1 lata de atún",
+     "alimento": "atún en conserva",
+     "grupo": "pescado",
+     "gramos_por_persona": 40,
+     "es_basico": false
+    },
+    {
+     "texto": "1 diente de ajo",
+     "alimento": "ajo",
+     "grupo": "verdura",
+     "gramos_por_persona": 2.5,
+     "es_basico": false
+    },
+    {
+     "texto": "2 cucharadas de aceite de oliva",
+     "alimento": "aceite de oliva",
+     "grupo": "grasa",
+     "gramos_por_persona": 6,
+     "es_basico": false
+    },
+    {
+     "texto": "Sal al gusto",
+     "alimento": "sal",
+     "grupo": "basico",
+     "gramos_por_persona": null,
+     "es_basico": true
+    }
+   ]
+  },
+  {
+   "receta_id": 3,
+   "titulo": "Tortilla de patatas",
+   "categoria": "Huevos y lácteos",
+   "minutos": 45,
+   "comensales": 4,
+   "kcal_racion": 297,
+   "grasa_racion_g": null,
+   "saturadas_racion_g": null,
+   "hidratos_racion_g": null,
+   "azucares_racion_g": null,
+   "proteinas_racion_g": null,
+   "alergenos_detectados": [
+    "huevo"
+   ],
+   "alergenos_revisados": true,
+   "url": "https://example.com/receta-de-ejemplo",
+   "pasos": "1- Corta las patatas y la cebolla, y cocínalas a fuego lento en el aceite.2- Mezcla con los huevos batidos.3- Cuaja la tortilla por los dos lados.",
+   "ingredientes": [
+    {
+     "texto": "6 huevos",
+     "alimento": "huevo",
+     "grupo": "huevo",
+     "gramos_por_persona": 82.5,
+     "es_basico": false
+    },
+    {
+     "texto": "800 g de patatas",
+     "alimento": "patata",
+     "grupo": "tuberculo",
+     "gramos_por_persona": 200,
+     "es_basico": false
+    },
+    {
+     "texto": "1 cebolla",
+     "alimento": "cebolla",
+     "grupo": "verdura",
+     "gramos_por_persona": 37.5,
+     "es_basico": false
+    },
+    {
+     "texto": "2 cucharadas de aceite de oliva",
+     "alimento": "aceite de oliva",
+     "grupo": "grasa",
+     "gramos_por_persona": 6,
+     "es_basico": false
+    },
+    {
+     "texto": "Sal al gusto",
+     "alimento": "sal",
+     "grupo": "basico",
+     "gramos_por_persona": null,
+     "es_basico": true
+    }
+   ]
+  },
+  {
+   "receta_id": 4,
+   "titulo": "Ensalada de lentejas",
+   "categoria": "Legumbres",
+   "minutos": 15,
+   "comensales": 2,
+   "kcal_racion": null,
+   "grasa_racion_g": null,
+   "saturadas_racion_g": null,
+   "hidratos_racion_g": null,
+   "azucares_racion_g": null,
+   "proteinas_racion_g": null,
+   "alergenos_detectados": null,
+   "alergenos_revisados": false,
+   "url": "https://example.com/receta-de-ejemplo",
+   "pasos": "1- Trocea el tomate.2- Mezcla todo y sirve frío.",
+   "ingredientes": [
+    {
+     "texto": "300 g de lentejas cocidas",
+     "alimento": "lenteja cocida",
+     "grupo": "legumbre",
+     "gramos_por_persona": 150,
+     "es_basico": false
+    },
+    {
+     "texto": "1 tomate",
+     "alimento": "tomate",
+     "grupo": "verdura",
+     "gramos_por_persona": 60,
+     "es_basico": false
+    },
+    {
+     "texto": "Vinagreta especial de la casa",
+     "alimento": null,
+     "grupo": null,
+     "gramos_por_persona": null,
+     "es_basico": false
+    },
+    {
+     "texto": "2 cucharadas de aceite de oliva",
+     "alimento": "aceite de oliva",
+     "grupo": "grasa",
+     "gramos_por_persona": 6,
+     "es_basico": false
+    }
+   ]
+  },
+  {
+   "receta_id": 5,
+   "titulo": "Yogur con plátano y nueces",
+   "categoria": "Postres",
+   "minutos": 5,
+   "comensales": 1,
+   "kcal_racion": 261,
+   "grasa_racion_g": null,
+   "saturadas_racion_g": null,
+   "hidratos_racion_g": null,
+   "azucares_racion_g": null,
+   "proteinas_racion_g": null,
+   "alergenos_detectados": [
+    "frutos secos",
+    "leche"
+   ],
+   "alergenos_revisados": true,
+   "url": "https://example.com/receta-de-ejemplo",
+   "pasos": "1- Corta el plátano.2- Sírvelo con el yogur y las nueces por encima.",
+   "ingredientes": [
+    {
+     "texto": "1 yogur natural",
+     "alimento": "yogur natural",
+     "grupo": "lacteo",
+     "gramos_por_persona": 125,
+     "es_basico": false
+    },
+    {
+     "texto": "1 plátano",
+     "alimento": "plátano",
+     "grupo": "fruta",
+     "gramos_por_persona": 120,
+     "es_basico": false
+    },
+    {
+     "texto": "3 nueces",
+     "alimento": "nuez",
+     "grupo": "fruto seco",
+     "gramos_por_persona": 12,
+     "es_basico": false
+    }
+   ]
+  },
+  {
+   "receta_id": 6,
+   "titulo": "Garbanzos salteados con huevo",
+   "categoria": "Legumbres",
+   "minutos": 20,
+   "comensales": 2,
+   "kcal_racion": 338,
+   "grasa_racion_g": null,
+   "saturadas_racion_g": null,
+   "hidratos_racion_g": null,
+   "azucares_racion_g": null,
+   "proteinas_racion_g": null,
+   "alergenos_detectados": [
+    "huevo"
+   ],
+   "alergenos_revisados": true,
+   "url": "https://example.com/receta-de-ejemplo",
+   "pasos": "1- Sofríe la cebolla.2- Añade los garbanzos y el comino, y saltea 5 minutos.3- Sirve con un huevo a la plancha.",
+   "ingredientes": [
+    {
+     "texto": "300 g de garbanzos cocidos",
+     "alimento": "garbanzo cocido",
+     "grupo": "legumbre",
+     "gramos_por_persona": 150,
+     "es_basico": false
+    },
+    {
+     "texto": "2 huevos",
+     "alimento": "huevo",
+     "grupo": "huevo",
+     "gramos_por_persona": 55,
+     "es_basico": false
+    },
+    {
+     "texto": "1 cebolla",
+     "alimento": "cebolla",
+     "grupo": "verdura",
+     "gramos_por_persona": 75,
+     "es_basico": false
+    },
+    {
+     "texto": "2 cucharadas de aceite de oliva",
+     "alimento": "aceite de oliva",
+     "grupo": "grasa",
+     "gramos_por_persona": 6,
+     "es_basico": false
+    },
+    {
+     "texto": "1 pizca de comino",
+     "alimento": "comino",
+     "grupo": "especia",
+     "gramos_por_persona": null,
+     "es_basico": true
+    }
+   ]
+  }
+ ]
+}

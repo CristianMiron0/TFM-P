@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block titulo %}Cesta · Pallete{% endblock %}
+{% block contenido %}
+<h1>Tu cesta</h1>
+<section aria-labelledby="titulo-paleta">
+  <h2 id="titulo-paleta" class="pequeno">Grupos que ya tienes</h2>
+  <ul class="paleta" id="paleta"></ul>
+  <p class="nota" id="sin-grupo"></p>
+</section>
+<div class="dos-columnas">
+  <section aria-labelledby="titulo-buscar">
+    <h2 id="titulo-buscar">Añadir productos</h2>
+    <form id="buscador" role="search">
+      <label for="texto">Nombre del producto</label>
+      <div class="en-linea">
+        <input id="texto" type="search" maxlength="80" placeholder="Garbanzos, tomate, huevos…">
+        <button type="submit">Buscar</button>
+      </div>
+    </form>
+    <p id="estado-busqueda" class="nota" role="status"></p>
+    <ul class="lista" id="resultados"></ul>
+  </section>
+  <section aria-labelledby="titulo-cesta">
+    <h2 id="titulo-cesta">En la cesta</h2>
+    <ul class="lista" id="cesta"></ul>
+    <p id="cesta-vacia" class="vacio">Todavía no hay nada. Busca un producto para empezar.</p>
+    <a class="principal" id="ir-a-recetas" href="/recetas">Ver recetas</a>
+  </section>
+</div>
+{% endblock %}
