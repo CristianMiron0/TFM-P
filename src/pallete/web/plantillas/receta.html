@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block titulo %}Receta · Pallete{% endblock %}
+{% block contenido %}
+<p id="estado" role="status">Cargando la receta…</p>
+<article id="receta" data-receta="{{ receta_id }}" hidden>
+  <h1 id="titulo"></h1>
+  <p class="entrada" id="resumen"></p>
+  <div class="dos-columnas">
+    <section aria-labelledby="titulo-ingredientes">
+      <h2 id="titulo-ingredientes">Ingredientes</h2>
+      <div class="campo">
+        <label for="comensales">Personas a la mesa</label>
+        <input id="comensales" type="number" min="1" max="12" value="2">
+      </div>
+      <p class="nota">Marca lo que ya tienes en casa.</p>
+      <ul class="ingredientes" id="ingredientes"></ul>
+      <button class="principal" id="anadir-faltan" type="button"></button>
+      <p id="confirmacion" role="status"></p>
+    </section>
+    <section aria-labelledby="titulo-pasos">
+      <h2 id="titulo-pasos">Preparación</h2>
+      <ol class="pasos" id="pasos"></ol>
+      <p><a id="original" rel="noopener">Ver la receta original</a></p>
+      <button id="a-la-semana" type="button"></button>
+      <h2>Alérgenos</h2>
+      <p id="alergenos"></p>
+      <div id="nutricion" hidden>
+        <h2>Por ración</h2>
+        <dl class="nutrientes" id="nutrientes"></dl>
+        <p class="nota">Estimación con los ingredientes en crudo y las cantidades originales.</p>
+      </div>
+    </section>
+  </div>
+</article>
+{% endblock %}

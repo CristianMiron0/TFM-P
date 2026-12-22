@@ -8,6 +8,16 @@ Registro de cambios relevantes y su motivo, del más reciente al más antiguo.
 
 Se elige la idea 6 y se escribe «Pallete». Las entregas 0 y 1 y sus cuadernos conservan «Palette», el nombre que tenían entonces, igual que los ficheros originales de BEDCA.
 
+### La web usa FastAPI y JavaScript sin framework
+
+- **Por qué:** el equipo ya trabaja en Python y FastAPI documenta la API por sí solo. Cinco pantallas sencillas no justifican React ni un paso de compilación.
+- **Para el móvil:** el servidor entrega los datos en JSON, así que una aplicación podría usar la misma API.
+- **Alternativa:** Streamlit es más rápido para empezar, pero deja poco control sobre el diseño.
+
+### Las respuestas de la persona se quedan en su navegador
+
+Las alergias son datos de salud. El servidor las recibe para filtrar recetas y no las guarda. El coste es que la cesta no pasa de un dispositivo a otro.
+
 ### El primer objetivo es comer con más variedad
 
 Se puede medir por grupos de alimentos y no promete resultados físicos. Después se añadirán otros, como perder peso o ganar músculo. El objetivo elegido determinará qué se propone, sin crear una aplicación ni un modelo para cada uno.

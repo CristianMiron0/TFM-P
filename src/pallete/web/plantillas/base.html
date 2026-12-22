@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block titulo %}Pallete{% endblock %}</title>
+  <link rel="stylesheet" href="/static/estilos.css">
+  <script type="module" src="/static/js/{{ pantalla }}.js"></script>
+</head>
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+  <header class="cabecera">
+    <a class="marca" href="/">Pallete</a>
+    <nav aria-label="Principal">
+      {% for ruta, clave, nombre in [("/", "inicio", "Inicio"), ("/cesta", "cesta", "Cesta"),
+                                     ("/recetas", "recetas", "Recetas"), ("/semana", "semana", "Mi semana")] %}
+      <a href="{{ ruta }}" {% if pantalla == clave or (pantalla == "receta" and clave == "recetas") %}aria-current="page"{% endif %}>{{ nombre }}</a>
+      {% endfor %}
+    </nav>
+  </header>
+  {% if es_ejemplo %}
+  <p class="aviso-ejemplo">Estás viendo datos inventados. Conecta la base de datos para usar los reales.</p>
+  {% endif %}
+  <main id="contenido">{% block contenido %}{% endblock %}</main>
+  <footer>
+    {% if not es_ejemplo %}
+    <p>Productos: AESAN (2022) y <a href="https://world.openfoodfacts.org">Open Food Facts</a>. Recetas:
+      <a href="https://zenodo.org/records/4681803">Community Recipe Dataset</a>, de Alexander Almendral y
+      Pau Ortí (CC BY 4.0), adaptadas. Tiempo y comensales: RecetasDeLaAbuel@.</p>
+    {% endif %}
+    <p>Pallete informa y propone; no sustituye el consejo de un profesional de la salud.</p>
+  </footer>
+</body>
+</html>

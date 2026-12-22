@@ -7,10 +7,14 @@ name = "pallete"
 version = "0.1.0"
 description = "Pallete: de la cesta de la compra a recetas y orientación nutricional"
 requires-python = ">=3.12"
-dependencies = ["pandas", "openpyxl", "psycopg[binary]", "python-dotenv"]
+dependencies = ["pandas", "openpyxl", "psycopg[binary]", "python-dotenv", "fastapi",
+                "uvicorn", "jinja2"]
 
 [tool.setuptools.packages.find]
 where = ["src"]
+
+[tool.setuptools.package-data]
+"pallete.web" = ["ejemplo.json", "plantillas/*", "static/**/*"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block contenido %}
+<div class="portada">
+  <div>
+    <h1>¿Qué cocinamos con tu compra?</h1>
+    <p class="entrada">Llena la cesta y te proponemos recetas que encajan con tu tiempo y con quien se sienta a la mesa.</p>
+    <form id="preguntas">
+      <div class="campo">
+        <label for="comensales">Personas a la mesa</label>
+        <input id="comensales" name="comensales" type="number" min="1" max="12" value="2" required>
+      </div>
+      <fieldset>
+        <legend>Tiempo para cocinar</legend>
+        <div class="opciones">
+          {% for valor, texto in [("15", "15 min"), ("30", "30 min"), ("60", "1 hora"), ("", "Sin límite")] %}
+          <label class="opcion"><input type="radio" name="minutos" value="{{ valor }}" {% if valor == "30" %}checked{% endif %}><span>{{ texto }}</span></label>
+          {% endfor %}
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>Objetivo</legend>
+        <div class="opciones">
+          <label class="opcion"><input type="radio" name="objetivo" value="variedad" checked><span>Comer más variado</span></label>
+          <label class="opcion"><input type="radio" name="objetivo" value="ninguno"><span>Solo aprovechar la cesta</span></label>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>Alergias o intolerancias</legend>
+        <div class="opciones" id="alergias"></div>
+      </fieldset>
+      <button class="principal" type="submit">Empezar la cesta</button>
+      <p class="nota">Tus respuestas se guardan solo en este navegador.</p>
+    </form>
+  </div>
+  <aside aria-labelledby="titulo-paleta">
+    <h2 id="titulo-paleta">Cada color es un grupo de alimentos</h2>
+    <ul class="paleta grande" id="paleta"></ul>
+  </aside>
+</div>
+{% endblock %}

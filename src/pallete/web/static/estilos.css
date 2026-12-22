@@ -1,0 +1,134 @@
+/* La interfaz es neutra a propósito: el color queda reservado para los grupos de alimentos. */
+@font-face { font-family: "Bricolage"; src: url("fuentes/bricolage-grotesque-latin-wght-normal.woff2") format("woff2"); font-weight: 200 800; font-display: swap; }
+@font-face { font-family: "Figtree"; src: url("fuentes/figtree-latin-wght-normal.woff2") format("woff2"); font-weight: 300 900; font-display: swap; }
+
+:root {
+  --tinta: #2c1a33;
+  --tinta-suave: #6a5a71;
+  --fondo: #f5f3f7;
+  --papel: #ffffff;
+  --linea: #ddd6e1;
+  --alerta: #b3261e;
+
+  --verdura: #6fae4a;
+  --fruta: #f0648a;
+  --legumbre: #b5793f;
+  --cereal: #efc04a;
+  --tuberculo: #d99a6c;
+  --semilla: #8a6fb8;
+  --lacteo: #8cc4e8;
+  --huevo: #ffdf6b;
+  --pescado: #3f9aa6;
+  --carne: #d5533d;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--fondo); color: var(--tinta); font: 1rem/1.55 "Figtree", system-ui, sans-serif; }
+h1, h2, .marca { font-family: "Bricolage", system-ui, sans-serif; line-height: 1.1; text-wrap: balance; }
+h1 { font-size: clamp(2rem, 1.4rem + 2.6vw, 3.25rem); font-weight: 700; letter-spacing: -.02em; margin: 0 0 1rem; }
+h2 { font-size: 1.35rem; font-weight: 650; margin: 0 0 .75rem; }
+h2.pequeno { font-size: 1.05rem; }
+a { color: inherit; text-underline-offset: .2em; }
+ul, ol { margin: 0; padding: 0; }
+ul { list-style: none; }
+small { display: block; color: var(--tinta-suave); font-size: .875rem; }
+:focus-visible { outline: 3px solid var(--semilla); outline-offset: 2px; }
+
+.saltar { position: absolute; left: -999px; }
+.saltar:focus { left: 1rem; top: 1rem; background: var(--papel); padding: .5rem 1rem; z-index: 1; }
+.oculto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+.cabecera, main, footer { max-width: 70rem; margin: 0 auto; padding: 0 1.25rem; }
+.cabecera { display: flex; flex-wrap: wrap; align-items: baseline; gap: .25rem 2.5rem; padding-block: 1.25rem; }
+.marca { font-size: 1.6rem; font-weight: 750; letter-spacing: -.03em; text-decoration: none; }
+nav { display: flex; gap: 1.25rem; }
+nav a { padding: .4rem 0; text-decoration: none; color: var(--tinta-suave); border-bottom: 3px solid transparent; white-space: nowrap; }
+nav a:hover { color: var(--tinta); }
+nav a[aria-current] { color: var(--tinta); font-weight: 600; border-color: var(--tinta); }
+.aviso-ejemplo { margin: 0; padding: .5rem 1.25rem; text-align: center; background: var(--huevo); font-size: .9375rem; }
+main { padding-block: 2.5rem 4rem; }
+footer { padding-block: 1.5rem 2.5rem; border-top: 1px solid var(--linea); color: var(--tinta-suave); font-size: .875rem; }
+footer p { max-width: 70ch; margin: 0 0 .5rem; }
+
+.entrada { font-size: 1.15rem; color: var(--tinta-suave); max-width: 55ch; margin: 0 0 2rem; }
+.nota { color: var(--tinta-suave); font-size: .9375rem; margin: .5rem 0; }
+.nota:empty, [role="status"]:empty { display: none; }
+.vacio { color: var(--tinta-suave); border: 2px dashed var(--linea); border-radius: 1rem; padding: 1.5rem; margin: 0; }
+.alerta { color: var(--alerta); font-weight: 600; }
+
+.portada { display: grid; gap: 3rem; }
+.dos-columnas { display: grid; gap: 3rem; margin-top: 2.5rem; }
+@media (min-width: 54rem) {
+  .portada { grid-template-columns: 3fr 2fr; gap: 5rem; }
+  .dos-columnas { grid-template-columns: 1fr 1fr; gap: 4rem; }
+}
+
+/* Formularios */
+fieldset { border: 0; padding: 0; margin: 0 0 1.75rem; min-width: 0; }
+legend, label[for] { display: block; font-weight: 600; padding: 0; margin-bottom: .5rem; }
+.campo { margin-bottom: 1.75rem; }
+input[type="number"], input[type="search"] { font: inherit; color: inherit; background: var(--papel); border: 1.5px solid var(--linea); border-radius: .75rem; padding: .65rem .9rem; min-width: 0; }
+input[type="number"] { width: 6rem; }
+.en-linea { display: flex; gap: .5rem; }
+.en-linea input { flex: 1; }
+.opciones { display: flex; flex-wrap: wrap; gap: .5rem; }
+.opcion { position: relative; }
+.opcion input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
+.opcion span { display: block; padding: .5rem 1rem; border-radius: 2rem; background: var(--papel); border: 1.5px solid var(--linea); }
+.opcion input:hover + span { border-color: var(--tinta); }
+.opcion input:checked + span { background: var(--tinta); border-color: var(--tinta); color: var(--papel); }
+.opcion input:focus-visible + span { outline: 3px solid var(--semilla); outline-offset: 2px; }
+
+button, .principal { display: inline-block; font: inherit; font-weight: 600; cursor: pointer; text-decoration: none; padding: .6rem 1.1rem; border-radius: .75rem; border: 1.5px solid var(--tinta); background: transparent; color: var(--tinta); white-space: nowrap; }
+button:hover { background: var(--papel); }
+.principal { margin-top: 1rem; padding: .8rem 1.4rem; background: var(--tinta); color: var(--papel); }
+.principal:hover { background: #46304f; }
+button:disabled { border-color: var(--linea); color: var(--tinta-suave); cursor: default; }
+.discreto { padding-block: 0; border-color: transparent; font-weight: 500; text-decoration: underline; text-underline-offset: .2em; }
+
+/* La paleta: una mancha de color por grupo de alimentos */
+.verdura { --color: var(--verdura); } .fruta { --color: var(--fruta); }
+.legumbre { --color: var(--legumbre); } .cereal { --color: var(--cereal); }
+.tuberculo { --color: var(--tuberculo); } .semilla { --color: var(--semilla); }
+.lacteo { --color: var(--lacteo); } .huevo { --color: var(--huevo); }
+.pescado { --color: var(--pescado); } .carne { --color: var(--carne); }
+
+.paleta { display: grid; grid-template-columns: repeat(auto-fill, minmax(5.75rem, 1fr)); gap: 1rem .5rem; }
+.muestra { display: grid; justify-items: center; align-content: start; gap: .5rem; text-align: center; font-size: .875rem; line-height: 1.2; }
+.muestra::before { content: ""; width: 3.25rem; aspect-ratio: 1; background: var(--color); border-radius: 58% 42% 55% 45% / 48% 56% 44% 52%; }
+.muestra:nth-child(even)::before { border-radius: 44% 56% 42% 58% / 55% 46% 54% 45%; }
+.muestra:nth-child(3n)::before { transform: rotate(40deg); }
+.muestra.hueco { color: var(--tinta-suave); }
+.muestra.hueco::before { background: none; border: 2px dashed #b9adc0; }
+.paleta.grande { grid-template-columns: repeat(2, 1fr); gap: 1.25rem; }
+.grande .muestra { grid-template-columns: auto 1fr; justify-items: start; align-items: center; text-align: left; font-size: 1rem; gap: .9rem; }
+.grande .muestra::before { width: 4.25rem; }
+.punto { flex: none; width: .9rem; height: .9rem; margin-top: .35rem; border-radius: 50%; background: var(--color, transparent); border: 1.5px solid var(--color, #b9adc0); }
+.etiqueta { display: inline-flex; align-items: center; gap: .35rem; margin-right: .75rem; }
+.etiqueta::before { content: ""; width: .75rem; height: .75rem; border-radius: 50%; background: var(--color); }
+
+/* Listas */
+.lista li { display: flex; align-items: flex-start; gap: .75rem; padding: .9rem 0; border-bottom: 1px solid var(--linea); }
+.lista strong { font-weight: 600; overflow-wrap: anywhere; }
+.crece { flex: 1; min-width: 0; }
+.tarjetas { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr)); gap: 1.25rem; margin-top: 1.5rem; }
+.tarjetas li { position: relative; background: var(--papel); border-radius: 1.25rem; padding: 1.4rem; }
+.tarjetas li:hover { box-shadow: 0 0 0 2px var(--tinta); }
+.tarjetas h2 { font-size: 1.25rem; margin-bottom: .4rem; }
+.tarjetas h2 a { text-decoration: none; }
+.tarjetas h2 a::after { content: ""; position: absolute; inset: 0; border-radius: 1.25rem; }
+.tarjetas p { margin: 0 0 .4rem; }
+.faltan, .nuevos { color: var(--tinta-suave); font-size: .9375rem; }
+
+/* Receta */
+.ingredientes label { display: flex; align-items: flex-start; gap: .75rem; padding: .7rem 0; border-bottom: 1px solid var(--linea); cursor: pointer; }
+.ingredientes input { width: 1.2rem; height: 1.2rem; margin: .15rem 0 0; accent-color: var(--tinta); }
+.pasos { list-style: none; counter-reset: paso; margin-bottom: 1.5rem; }
+.pasos li { counter-increment: paso; display: grid; grid-template-columns: 2rem 1fr; margin-bottom: 1rem; max-width: 65ch; }
+.pasos li::before { content: counter(paso); font: 700 1.35rem/1.2 "Bricolage", sans-serif; }
+#a-la-semana { margin-bottom: 2.5rem; }
+.nutrientes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin: 0; }
+.nutrientes dt { color: var(--tinta-suave); font-size: .9375rem; }
+.nutrientes dd { margin: 0; font-size: 1.25rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+#nutricion { margin-top: 2rem; }

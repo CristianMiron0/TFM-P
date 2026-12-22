@@ -19,6 +19,7 @@ Aplicación web que acompaña la compra online: explica qué aporta la cesta y p
 - [Qué es Pallete y qué incluye la primera versión](docs/proyecto.md)
 - [Decisiones y cambios](docs/decisiones.md)
 - [Modelo de datos y diccionario](docs/modelo_datos.md)
+- [Aplicación web: pantallas y API](docs/web.md)
 - [Datos: fuentes, condiciones de uso y cómo generarlos](data/README.md)
 
 | Actividad | Entrega | Código |
@@ -39,6 +40,14 @@ python -m pallete.descargar      # descarga los originales públicos
 python -m pallete.silver         # genera los datos limpios
 python -m pytest                 # comprueba las reglas de limpieza
 ```
+
+### Aplicación web
+
+```bash
+python -m uvicorn pallete.web.app:app --reload
+```
+
+Se abre en <http://localhost:8000>. Sin base de datos muestra 15 productos y 6 recetas inventados, y lo avisa. Con `DATABASE_URL` en `.env` usa las tablas gold. Cómo está hecha: [docs/web.md](docs/web.md).
 
 ### Base de datos
 
@@ -69,4 +78,5 @@ python -m pytest
 | `notebooks/` | Exploración de la actividad 1. |
 | `sql/` | Creación de tablas, gold, comprobaciones y consultas de ejemplo. |
 | `src/pallete/` | Código reutilizable: descarga, limpieza y carga. |
+| `src/pallete/web/` | Aplicación web: servidor, pantallas y datos de ejemplo. |
 | `tests/` | Pruebas. |
