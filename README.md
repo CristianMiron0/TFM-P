@@ -33,7 +33,7 @@ Aplicación web que acompaña la compra online: explica qué aporta la cesta y p
 Hace falta Python 3.12 o posterior. Desde la raíz del repositorio:
 
 ```bash
-python -m venv .venv
+python -m venv .venv             # en Windows: py -m venv .venv
 source .venv/bin/activate        # en Windows: .venv\Scripts\activate
 python -m pip install -r requirements.txt
 python -m pallete.descargar      # descarga los originales públicos
@@ -54,11 +54,13 @@ Se abre en <http://localhost:8000>. Sin base de datos muestra 15 productos y 6 r
 Con [Docker](https://docs.docker.com/get-started/get-docker/) instalado y arrancado:
 
 ```bash
-cp .env.example .env             # y cambia la contraseña en todas sus líneas
+cp .env.example .env             # en Windows: copy. Después cambia la contraseña en todas sus líneas
 docker compose up -d             # arranca PostgreSQL
 python -m pallete.base_datos     # carga los datos y construye gold
 docker compose exec base psql -U pallete    # abre la consola SQL
 ```
+
+Si Docker avisa de que el puerto 5432 no está disponible (`ports are not available`), elige otro con `POSTGRES_PORT` en `.env` y pon el mismo en `DATABASE_URL`.
 
 Si ya tienes PostgreSQL instalado, crea una base vacía y pon su dirección en `DATABASE_URL`, dentro de `.env`. La carga **borra y reconstruye** los esquemas `silver`, `modelo` y `gold` de esa base.
 
