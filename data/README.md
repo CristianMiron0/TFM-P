@@ -1,6 +1,6 @@
 # Datos de Pallete
 
-Los datos no se versionan: se descargan o se generan. Solo están en el repositorio las reglas de revisión de `data/bedca/`.
+Los datos no se versionan: se descargan o se generan. Solo están en el repositorio las reglas del equipo: `data/bedca/` y `data/reglas/`.
 
 ## Preparar los datos para SQL
 
@@ -10,6 +10,7 @@ Desde la raíz del repositorio, con las dependencias instaladas:
 python -m pallete.descargar                    # AESAN y las dos fuentes de recetas
 python -m pallete.descargar open_food_facts    # opcional: unos 1,6 GB
 python -m pallete.silver                       # genera data/silver/
+python -m pallete.base_datos                   # los carga en PostgreSQL y crea gold
 ```
 
 BEDCA se genera con su cuaderno, porque necesita la copia autorizada del equipo (ver [Alimentos BEDCA](#alimentos-bedca)).
@@ -27,6 +28,22 @@ Los recuentos son de las descargas del 22/12/2026. Open Food Facts cambia a diar
 Formato común: UTF-8, separador `;`, nutrientes por 100 g o 100 ml. Una casilla vacía significa «no lo sabemos», nunca cero. En particular, `alergenos` vacío **no** significa que el producto no lleve alérgenos.
 
 `receta_id` se asigna por orden del fichero original. Es estable mientras no cambie ese fichero; para enlazar con otras fuentes se usa `url`.
+
+### Reglas del equipo
+
+Son ficheros CSV que se editan a mano. Al cambiarlos, hay que repetir la carga.
+
+| Fichero en `data/reglas/` | Contenido |
+|---|---|
+| `alimentos.csv` | 240 alimentos genéricos: grupo, peso de una pieza, alérgenos típicos, de qué alimento toma la nutrición y sinónimos separados por una barra vertical |
+| `unidades.csv` | 25 unidades de cocina, su peso aproximado y sus abreviaturas |
+| `alergenos.csv` | Los 14 alérgenos de declaración obligatoria y cómo los escribe Open Food Facts |
+
+Los pesos son estimaciones nuestras, pendientes de revisión.
+
+### Base de datos
+
+La base no se incluye en el repositorio: se recrea con el último comando de arriba. Las tablas finales están en el esquema `gold`, descritas en [docs/modelo_datos.md](../docs/modelo_datos.md). Cómo arrancar PostgreSQL está en el [README](../README.md#base-de-datos).
 
 Los cuadernos describen la limpieza de la actividad 1 y generan sus propios ficheros. Lo que alimenta SQL es la tabla anterior. El motivo está en [docs/decisiones.md](../docs/decisiones.md).
 

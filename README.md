@@ -2,7 +2,7 @@
 
 Aplicación web que acompaña la compra online: explica qué aporta la cesta y propone recetas según el tiempo, los comensales, las alergias y el objetivo de cada persona. TFM del Máster en Data Science e IA de Evolve.
 
-**Estado:** actividades 0 y 1 entregadas; datos preparados para la actividad 2 (SQL).
+**Estado:** actividades 0 y 1 entregadas; actividad 2 (SQL) construida, pendiente de la revisión del equipo.
 
 ## Equipo
 
@@ -18,12 +18,14 @@ Aplicación web que acompaña la compra online: explica qué aporta la cesta y p
 
 - [Qué es Pallete y qué incluye la primera versión](docs/proyecto.md)
 - [Decisiones y cambios](docs/decisiones.md)
+- [Modelo de datos y diccionario](docs/modelo_datos.md)
 - [Datos: fuentes, condiciones de uso y cómo generarlos](data/README.md)
 
 | Actividad | Entrega | Código |
 |---|---|---|
 | 0. Ideas | [00_ideas.md](docs/entregas/00_ideas.md) | |
 | 1. Python | [01_python.md](docs/entregas/01_python.md) | [AESAN](notebooks/Alimentos_cesta-1.ipynb) · [recetas](notebooks/recetas_cesta.ipynb) · [Open Food Facts](notebooks/openFoodFacts.ipynb) · [BEDCA](notebooks/alimentos_bedca.ipynb) · [limpieza para SQL](src/pallete/) |
+| 2. SQL | [02_sql.md](docs/entregas/02_sql.md) | [scripts SQL](sql/) · [carga](src/pallete/base_datos.py) |
 
 ## Puesta en marcha
 
@@ -38,6 +40,26 @@ python -m pallete.silver         # genera los datos limpios
 python -m pytest                 # comprueba las reglas de limpieza
 ```
 
+### Base de datos
+
+Con [Docker](https://docs.docker.com/get-started/get-docker/) instalado y arrancado:
+
+```bash
+cp .env.example .env             # y cambia la contraseña en todas sus líneas
+docker compose up -d             # arranca PostgreSQL
+python -m pallete.base_datos     # carga los datos y construye gold
+docker compose exec base psql -U pallete    # abre la consola SQL
+```
+
+Si ya tienes PostgreSQL instalado, crea una base vacía y pon su dirección en `DATABASE_URL`, dentro de `.env`. La carga **borra y reconstruye** los esquemas `silver`, `modelo` y `gold` de esa base.
+
+Las pruebas del SQL necesitan otra base, porque también la borran. Créala y activa `DATABASE_URL_PRUEBAS` en `.env`. Sin ella, pytest las omite.
+
+```bash
+docker compose exec base createdb -U pallete pallete_pruebas
+python -m pytest
+```
+
 ## Carpetas
 
 | Carpeta | Contenido |
@@ -45,5 +67,6 @@ python -m pytest                 # comprueba las reglas de limpieza
 | `data/` | Instrucciones y reglas de revisión. Los datos no se versionan. |
 | `docs/` | Proyecto, decisiones y entregas. |
 | `notebooks/` | Exploración de la actividad 1. |
-| `src/pallete/` | Código reutilizable: descarga y limpieza. |
+| `sql/` | Creación de tablas, gold, comprobaciones y consultas de ejemplo. |
+| `src/pallete/` | Código reutilizable: descarga, limpieza y carga. |
 | `tests/` | Pruebas. |

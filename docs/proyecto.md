@@ -37,4 +37,5 @@ Era la idea 6 de la [actividad 0](entregas/00_ideas.md). La actividad 1 confirm�
 - Un alérgeno no declarado es un dato desconocido. Pallete no dirá que un producto es seguro.
 - Los productos de AESAN son de 2022: pueden haber cambiado o no estar a la venta.
 - Solo 6.386 de 12.412 recetas tienen tiempo y comensales, y casi ninguna es de aves.
+- De esas 6.386, solo 2.198 tienen nutrición por ración y 1.985 tienen todos los ingredientes reconocidos. Con una alergia, solo se usan estas últimas.
 - AESAN no da ningún nutriente para 1.420 de sus 2.383 frutas, hortalizas y legumbres. Su nutrición tendrá que venir de alimentos genéricos.

@@ -1,0 +1,241 @@
+alimento;grupo;gramos_unidad;alergenos;nutricion_de;alias
+sal;basico;;;sal;sal fina|sal gruesa|sal gorda|sal marina|sal de mesa|sal maldon|sal comun|pizca de sal|pellizco de sal
+pimienta;basico;;;pimienta;pimienta negra|pimienta negra molida|pimienta molida|pimienta blanca|pimienta blanca molida|pimienta en grano|pimienta roja|pimienta negra recien molida|pimienta negra en grano|pellizco de pimienta negra molida|pellizco de pimienta|pimienta recien molida|grano de pimienta negra|grano de pimienta
+sal y pimienta;basico;;;sal y pimienta;sal pimienta|pimienta y sal|sal y pimienta negra
+agua;basico;;;agua;agua tibia|agua caliente|agua fria|agua natural|agua hirviendo|agua mineral
+hielo;basico;;;hielo;hielo picado|cubitos de hielo|cubo de hielo
+colorante;basico;;;;colorante alimentario|colorante alimenticio
+ajo;verdura;5;;ajo;ajo picado|ajo molido|ajo en polvo|pasta de ajo|ajo morado|ajo seco|ajo troceado
+cebolla;verdura;150;;cebolla;cebolla blanca|cebolla morada|cebolla roja|cebolla dulce|cebolla larga|cebolla larga o de verdeo|cebolla de verdeo|cebolla tierna|cebolla en polvo|cebolla troceada|cebolla cabezona|cebolla rallada
+cebolleta;verdura;30;;cebolleta;cebollin|cebollino
+puerro;verdura;100;;puerro;cebolla puerro|ajo puerro|ajo porro|ajoporro
+tomate;verdura;120;;tomate;tomate rojo|tomate maduro|tomate rojo maduro|jitomate|tomate verde|tomate pera|tomate de ensalada|tomate en rama|tomate perita
+tomate cherry;verdura;15;;tomate cherry;tomate cherri|tomatito cherry
+tomate triturado;verdura;;;tomate triturado;tomate natural triturado|pure de tomate|tomate triturado natural|pulpa de tomate
+tomate frito;salsa;;;tomate frito;salsa de tomate|tomate frito casero
+tomate concentrado;verdura;;;tomate concentrado;pasta de tomate|concentrado de tomate|extracto de tomate
+zanahoria;verdura;80;;zanahoria;zanahoria rallada
+pimiento rojo;verdura;160;;pimiento rojo;pimiento morron|pimiento o pimenton rojo|pimenton rojo|morron rojo|pimiento morron rojo
+pimiento verde;verdura;120;;pimiento;pimenton verde|pimiento verde italiano|morron verde
+pimiento;verdura;150;;pimiento;pimiento amarillo|pimiento tricolor
+patata;tuberculo;170;;patata;papa|patata nueva|papa blanca|papa amarilla|patata de conservacion|patata amarilla
+batata;tuberculo;200;;;boniato|camote
+yuca;tuberculo;300;;;mandioca
+calabacin;verdura;200;;calabacin;calabacin verde|calabacin amarillo|zucchini
+calabaza;verdura;;;calabaza;auyama|zapallo|ahuyama
+berenjena;verdura;250;;berenjena;
+pepino;verdura;200;;pepino;pepino cohombro
+apio;verdura;40;apio;apio;rama de apio|apio verde|tallo de apio
+lechuga;verdura;300;;lechuga;lechuga romana|lechuga iceberg|cogollo|cogollo de tudela|lechuga variada
+rucula;verdura;;;rucula;
+espinaca;verdura;;;espinaca;espinaca congelada|hoja de espinaca|espinaca baby
+acelga;verdura;;;acelga;
+col;verdura;700;;col;repollo|col blanca|repollo blanco|repollo morado|lombarda|col lombarda|repollo verde
+coliflor;verdura;700;;coliflor;
+brocoli;verdura;400;;brocoli;brecol
+champinon;verdura;20;;champinon;champinon laminado|champinon fresco
+seta;verdura;;;seta;seta variada
+judia verde;verdura;;;judia verde;ejote|vainita|poroto verde|habichuela verde
+guisante;legumbre;;;guisante;arveja|chicharo|guisante congelado|guisante cocido
+maiz;verdura;;;maiz;maiz dulce|maiz tierno|maiz en grano|elote|choclo
+esparrago;verdura;20;;esparrago;esparrago verde|esparrago triguero|esparrago blanco
+alcachofa;verdura;120;;alcachofa;corazon de alcachofa
+remolacha;verdura;120;;remolacha;remolacha cocida|betabel
+aguacate;fruta;170;;aguacate;palta
+limon;fruta;100;;limon;ralladura de limon|piel de limon|cascara de limon
+zumo de limon;fruta;;;limon;jugo de limon
+lima;fruta;60;;limon;ralladura de lima
+naranja;fruta;180;;naranja;ralladura de naranja|piel de naranja
+zumo de naranja;fruta;;;zumo de naranja;jugo de naranja
+mandarina;fruta;80;;mandarina;
+manzana;fruta;180;;manzana;manzana verde|manzana roja|manzana golden
+platano;fruta;120;;platano;platano maduro|banana|banano|cambur
+pera;fruta;170;;pera;
+melocoton;fruta;150;;melocoton;durazno
+fresa;fruta;15;;fresa;frutilla|fresa natural
+frambuesa;fruta;;;frambuesa;
+arandano;fruta;;;arandano;arandano azul
+kiwi;fruta;80;;kiwi;
+mango;fruta;250;;mango;
+pina;fruta;;;pina;pina natural|ananas
+pina en almibar;fruta;;;pina en almibar;
+papaya;fruta;;;;
+melon;fruta;;;melon;
+sandia;fruta;;;;
+uva;fruta;5;;uva;uva blanca|uva negra
+granada;fruta;250;;granada;
+pasa;fruta;;;pasa;uva pasa|pasa sin semilla|pasa sultana|pasa de corinto
+datil;fruta;8;;datil;datil sin hueso
+aceituna;verdura;4;;aceituna;aceituna negra|aceituna verde|aceituna sin hueso|aceituna negra sin hueso|aceituna verde sin hueso|oliva negra|oliva
+alcaparra;verdura;;;alcaparra;
+aceite de oliva;grasa;;;aceite de oliva;aceite de oliva virgen extra|aceite de oliva virgen|aceite oliva virgen extra|aceite oliva|aceite oliva virgen|aceite de oliva extra virgen|aceite virgen extra|aceite virgen extra hojiblanca|aceite de oliva para freir|aceite de oliva suave
+aceite de girasol;grasa;;;aceite de girasol;aceite|aceite vegetal|aceite para freir|aceite refinado de girasol|aceite de maiz|aceite neutro
+mantequilla;grasa;;leche;mantequilla;mantequilla sin sal|mantequilla derretida|mantequilla o margarina|mantequilla con sal|mantequilla a temperatura ambiente|mantequilla fundida|nuez de mantequilla
+margarina;grasa;;;margarina;margarina vegetal
+manteca de cerdo;grasa;;;manteca de cerdo;manteca
+harina de trigo;cereal;;gluten;harina de trigo;harina|harina comun|harina leudante|harina de reposteria|harina de fuerza|harina integral|harina para todo uso|harina de trigo integral|harina 0000|harina todo uso|harina para rebozar|harina de trigo comun
+maicena;cereal;;;maicena;fecula de maiz|harina fina de maiz|almidon de maiz|maizena
+harina de maiz;cereal;;;harina de maiz;harina de maiz precocida
+harina de garbanzo;legumbre;;;harina de garbanzo;
+arroz;cereal;;;arroz;arroz blanco|arroz redondo|arroz largo|arroz bomba|arroz basmati|arroz integral|arroz arborio
+pasta;cereal;;gluten;pasta;espagueti|macarron|pasta corta|pasta para lasana|placa de lasana|tallarin|fideo|penne|pasta alimenticia de calidad superior|lamina de lasana|fideo cabellin|canelon|fideo fino|lamina de lasana
+pan;cereal;;gluten;;pan duro|pan del dia anterior|miga de pan|pan comun|pan blanco|picatoste|pan de barra
+pan de molde;cereal;;gluten;pan de molde;pan de sandwich|pan lactal|pan de molde sin corteza
+pan rallado;cereal;;gluten;pan rallado;pan molido
+tortilla de trigo;cereal;40;gluten;tortilla de trigo;tortilla de harina|tortilla de harina de trigo|tortilla de trigo para burrito
+tortilla de maiz;cereal;25;;tortilla de maiz;
+hojaldre;cereal;230;gluten;hojaldre;masa de hojaldre|lamina de hojaldre|plancha de hojaldre
+avena;cereal;;gluten;avena;copo de avena|avena en hojuela|harina de avena
+quinoa;cereal;;;quinoa;quinua
+cuscus;cereal;;gluten;cuscus;cous cous
+galleta;dulce;6;gluten,leche;galleta;galleta maria|galleta oreo|galleta digestive|galleta tipo maria
+garbanzo seco;legumbre;;;garbanzo seco;garbanzo
+garbanzo cocido;legumbre;;;garbanzo cocido;garbanzo en conserva|garbanzo de bote
+lenteja seca;legumbre;;;lenteja seca;lenteja|lenteja pardina
+lenteja cocida;legumbre;;;lenteja cocida;lenteja cocinada
+alubia seca;legumbre;;;alubia seca;alubia|alubia blanca|judia blanca|frijol|frijol negro|judion|poroto
+alubia cocida;legumbre;;;alubia cocida;frijol cocido|judia blanca cocida|alubia blanca cocida
+leche;lacteo;;leche;leche;leche entera|leche desnatada|leche semidesnatada|leche liquida|leche de vaca|leche semidesnatada uht|leche entera uht|leche desnatada uht|leche descremada
+leche condensada;lacteo;;leche;leche condensada;leche condensada azucarada|lechera
+leche evaporada;lacteo;;leche;leche evaporada;
+leche en polvo;lacteo;;leche;leche en polvo;
+leche de coco;otro;;;leche de coco;crema de coco
+bebida de soja;otro;;soja;bebida de soja;leche de soja
+nata;lacteo;;leche;nata;crema de leche|nata liquida|nata para montar|crema de leche o nata|nata o crema de leche|nata para cocinar|nata liquida o crema de leche|crema de leche o nata liquida|media crema|nata montada|crema|crema para batir|nata liquida para montar
+crema agria;lacteo;;leche;crema agria;crema acida
+yogur natural;lacteo;125;leche;yogur natural;yogur|yogurt natural|yogurt
+yogur griego;lacteo;125;leche;yogur griego;yogurt griego
+queso crema;lacteo;;leche;queso crema;queso philadelphia|queso crema tipo philadelphia|queso de untar|queso para untar|queso cremoso|queso crema light
+queso parmesano;lacteo;;leche;queso parmesano;queso parmesano rallado|parmesano|parmesano rallado
+queso rallado;lacteo;;leche;queso rallado;queso|queso para gratinar|queso rallado para gratinar|queso fundido rallado|queso para fundir
+queso mozzarella;lacteo;;leche;queso mozzarella;queso mozarella|mozzarella|queso mozzarella rallado|queso mozzarella fresco
+queso fresco;lacteo;;leche;queso fresco;queso blanco|queso panela|queso blanco pasteurizado
+requeson;lacteo;;leche;requeson;queso ricotta|ricotta
+queso mascarpone;lacteo;;leche;queso mascarpone;mascarpone
+queso feta;lacteo;;leche;queso feta;feta
+queso azul;lacteo;;leche;queso azul;queso roquefort
+queso de cabra;lacteo;;leche;queso de cabra;queso cabra|rulo de queso de cabra
+queso cheddar;lacteo;;leche;queso cheddar;queso gouda|queso manchego|queso emmental|queso chihuahua|queso edam|queso gruyere
+cuajada;lacteo;;leche;cuajada;
+huevo;huevo;55;huevo;huevo;huevo cocido|huevo duro|huevo batido|huevo de gallina|huevo fresco|huevo entero|huevo l
+clara de huevo;huevo;33;huevo;clara de huevo;clara
+yema de huevo;huevo;18;huevo;;yema
+pechuga de pollo;carne;180;;pechuga de pollo;pollo pechuga|pechuga de pollo sin hueso|pechuga|filete de pechuga de pollo
+pollo;carne;;;pollo;pollo entero|muslo de pollo|contramuslo de pollo|pollo troceado|pollo cocido|pollo desmenuzado|alita de pollo|pierna de pollo
+pavo;carne;;;pavo;pechuga de pavo
+carne picada;carne;;;carne picada;carne molida|carne molida de res|carne picada de ternera|carne picada mixta|carne picada de cerdo|carne molida de cerdo|burger meat de vacuno|carne de res molida
+ternera;carne;;;ternera;carne de res|carne de ternera|lomo de res|carne|res|solomillo de ternera|filete de ternera
+cerdo;carne;;;cerdo;carne de cerdo|lomo de cerdo|solomillo de cerdo|costilla de cerdo|chuleta de cerdo|lomo de cerdo|pierna de cerdo|bondiola de cerdo|carne magra de cerdo
+cordero;carne;;;cordero;pierna de cordero|chuleta de cordero|paletilla de cordero
+conejo;carne;;;conejo;
+chorizo;carne;;;chorizo;chorizo extra|chorizo fresco
+morcilla;carne;;;morcilla;
+salchicha;carne;40;;salchicha;salchicha frankfurt
+bacon;carne;;;bacon;tocino|tocineta|panceta|beicon|bacon ahumado|panceta ahumada
+jamon serrano;carne;;;jamon serrano;jamon curado|jamon iberico
+jamon cocido;carne;;;jamon cocido;jamon york|jamon|jamon dulce|jamon cocido extra|jamon de york
+atun en conserva;pescado;;pescado;atun en conserva;atun|atun en aceite|atun en agua|atun en aceite de oliva|atun en aceite de girasol|atun claro en aceite de oliva|atun al natural|atun claro al natural|atun claro|atun en lata
+salmon;pescado;;pescado;salmon;salmon fresco|lomo de salmon|filete de salmon
+salmon ahumado;pescado;;pescado;salmon ahumado;
+bacalao;pescado;;pescado;bacalao;bacalao desalado|lomo de bacalao|bacalao fresco|lomo de bacalao desalado
+merluza;pescado;;pescado;merluza;filete de merluza|lomo de merluza
+anchoa;pescado;4;pescado;anchoa;filete de anchoa|anchoa en aceite|filete de anchoa en aceite de oliva
+sardina;pescado;;pescado;sardina;sardina en aceite de oliva
+gamba;marisco;10;crustaceos;gamba;camaron|langostino|gamba pelada|langostino pelado|camaron pelado|gamba cruda|langostino cocido|gamba cocida
+calamar;marisco;;moluscos;calamar;anilla de calamar|sepia|chipiron|anillo de calamar
+pulpo;marisco;;moluscos;pulpo;pulpo cocido|pulpo cocinado
+mejillon;marisco;;moluscos;;
+almeja;marisco;;moluscos;almeja;almeja fresca
+surimi;pescado;17;pescado,crustaceos,huevo,gluten;surimi;palito de cangrejo|surimi o palito de cangrejo|palito de surimi|preparacion de surimi
+azucar;azucar;;;azucar;azucar blanco|azucar blanca|azucar moreno|azucar morena|azucar glass|azucar glas|azucar granulada|azucar impalpable|azucar en polvo|azucar flor|azucar mascabado|azucar pulverizado|azucar pulverizada|azucar refinada|azucar para el caramelo|piloncillo
+miel;azucar;;;miel;miel de abeja|miel de flor|miel liquida
+caramelo liquido;azucar;;;caramelo liquido;
+dulce de leche;dulce;;leche;dulce de leche;cajeta|arequipe
+mermelada;dulce;;;mermelada;mermelada de fresa|mermelada de albaricoque|mermelada de melocoton
+chocolate negro;dulce;;leche,soja;chocolate negro;chocolate|chocolate para fundir|chocolate negro para fundir|cobertura de chocolate negro|chocolate para postre|chocolate semiamargo|chocolate negro para postre
+chocolate blanco;dulce;;leche,soja;chocolate blanco;
+chocolate con leche;dulce;;leche,soja;chocolate con leche;
+cacao en polvo;dulce;;;;cacao|cocoa|cacao puro en polvo|cocoa en polvo|cacao puro
+almendra;fruto seco;;frutos secos;almendra;almendra molida|almendra laminada|almendra cruda|almendra tostada|harina de almendra|almendra en polvo|almendra fileteada
+nuez;fruto seco;5;frutos secos;nuez;nueces|nuez pelada|nueces peladas|nueces picadas|nuez picada
+avellana;fruto seco;;frutos secos;avellana;avellana tostada
+pinon;fruto seco;;frutos secos;pinon;
+cacahuete;fruto seco;;cacahuetes;cacahuete;mani|cacahuate
+coco rallado;fruto seco;;;coco rallado;coco|coco rallado seco
+sesamo;semilla;;sesamo;sesamo;ajonjoli|semilla de sesamo|ajonjoli tostado|semilla de ajonjoli
+levadura quimica;reposteria;;;levadura quimica;polvo de hornear|polvo para hornear|levadura en polvo|levadura quimica en polvo|levadura
+levadura fresca;reposteria;;;;levadura de panaderia|levadura seca|levadura seca de panaderia|levadura prensada
+bicarbonato;reposteria;;;bicarbonato;bicarbonato de sodio|bicarbonato sodico
+gelatina;reposteria;;;;gelatina sin sabor|gelatina neutra|gelatina en polvo|gelatina de fresa|lamina de gelatina|grenetina
+vainilla;especia;;;vainilla;esencia de vainilla|extracto de vainilla|vainilla en polvo|azucar vainillado|esencia de vainilla liquida|vaina de vainilla
+perejil;hierba;;;perejil;perejil fresco|perejil picado|perejil fresco picado|perejil seco
+cilantro;hierba;;;cilantro;cilantro fresco|cilantro picado
+albahaca;hierba;;;albahaca;albahaca fresca|hoja de albahaca|albahaca seca
+oregano;hierba;;;oregano;oregano seco|oregano fresco|oregano en polvo|oregano molido
+tomillo;hierba;;;tomillo;tomillo seco|tomillo fresco
+romero;hierba;;;romero;romero fresco|romero seco
+laurel;hierba;;;laurel;hoja de laurel|laurel seco
+hierbabuena;hierba;;;;menta|menta fresca|hierbabuena fresca|hoja de menta
+eneldo;hierba;;;eneldo;eneldo fresco
+hierbas provenzales;hierba;;;hierbas provenzales;hierba provenzal|hierba aromatica
+comino;especia;;;comino;comino molido|comino en polvo
+canela;especia;;;canela;canela en polvo|canela molida|rama de canela|canela en rama
+nuez moscada;especia;;;nuez moscada;nuez moscada molida
+pimenton;especia;;;pimenton;pimenton dulce|paprika|pimenton picante|pimenton ahumado|pimenton de la vera|aji molido|pimenton molido|pimenton en polvo|pimenton dulce ahumado
+curry;especia;;mostaza;curry;curry en polvo|curry molido
+curcuma;especia;;;curcuma;curcuma en polvo
+azafran;especia;;;azafran;hebra de azafran
+clavo;especia;;;clavo;clavo de olor
+jengibre;especia;;;;jengibre fresco|jengibre en polvo|jengibre rallado|jengibre molido
+guindilla;especia;;;guindilla;cayena|chile de arbol|chile|chile guajillo|chile ancho|chile serrano|chile jalapeno|pimienta de cayena|cayena molida|chile en polvo
+vinagre;salsa;;sulfitos;vinagre;vinagre blanco|vinagre de manzana|vinagre de vino|vinagre balsamico|vinagre de jerez|vinagre de vino blanco|vinagre de modena|vinagre de arroz|vinagre de fruta|vinagre de vino tinto
+mayonesa;salsa;;huevo;mayonesa;mahonesa
+mostaza;salsa;;mostaza;mostaza;mostaza dijon|mostaza de dijon|mostaza antigua
+ketchup;salsa;;;ketchup;catsup|salsa ketchup
+salsa de soja;salsa;;soja,gluten;salsa de soja;salsa soja|salsa de soya|soja
+salsa inglesa;salsa;;pescado;salsa inglesa;salsa worcestershire|salsa perrin
+salsa bechamel;salsa;;leche,gluten;salsa bechamel;bechamel
+caldo de pollo;salsa;;;caldo de pollo;consome de pollo en polvo|caldo de ave|pastilla de caldo de pollo
+caldo de verdura;salsa;;apio;caldo de verdura;caldo vegetal|caldo|caldo natural
+caldo de carne;salsa;;;caldo de carne;caldo de res
+caldo de pescado;salsa;;pescado;caldo de pescado;fumet de pescado|fumet
+vino blanco;alcohol;;sulfitos;vino blanco;vino blanco seco
+vino tinto;alcohol;;sulfitos;vino tinto;
+cerveza;alcohol;;gluten;cerveza;cerveza rubia
+ron;alcohol;;;ron;ron blanco|ron anejo
+brandy;alcohol;;;brandy;conac
+nabo;verdura;120;;nabo;
+sirope de agave;azucar;;;sirope de agave;jarabe de agave
+pan tostado;cereal;10;gluten;pan tostado;tostada|biscote
+arroz cocido;cereal;;;arroz cocido;arroz blanco cocido|arroz blanco cocinado
+tofu;legumbre;;soja;tofu;
+pepinillo;verdura;15;;pepinillo;pepinillo en vinagre
+cereza;fruta;8;;cereza;
+ciruela pasa;fruta;8;sulfitos;ciruela pasa;
+chalota;verdura;30;;chalota;
+rabano;verdura;15;;rabano;
+tomate seco;verdura;8;;tomate seco;
+salsa barbacoa;salsa;;;salsa barbacoa;
+bebida de almendra;otro;;frutos secos;bebida de almendra;leche de almendra
+bebida de avena;otro;;gluten;bebida de avena;leche de avena
+anacardo;fruto seco;2;frutos secos;anacardo;
+queso brie;lacteo;;leche;queso brie;
+huevo de codorniz;huevo;10;huevo;huevo de codorniz;
+pan de hamburguesa;cereal;60;gluten;pan de hamburguesa;
+haba;legumbre;;;haba;
+melocoton en almibar;fruta;60;;melocoton en almibar;durazno en almibar
+crema de cacahuete;fruto seco;;cacahuetes;crema de cacahuete;mantequilla de mani|mantequilla de cacahuete
+tahini;semilla;;sesamo;tahini;tahin
+semilla de chia;semilla;;;semilla de chia;chia
+mejorana;hierba;;;mejorana;
+estragon;hierba;;;estragon;
+epazote;hierba;;;epazote;
+finas hierbas;hierba;;;finas hierbas;
+salsa picante;salsa;;;salsa picante;tabasco|salsa tabasco
+cafe;otro;;;cafe;cafe instantaneo
+helado;dulce;;leche;helado;helado de vainilla
+pimiento del piquillo;verdura;25;;pimiento del piquillo;pimiento asado|pimiento rojo asado
+rape;pescado;;pescado;rape;
+longaniza;carne;80;;longaniza;
+harina de arroz;cereal;;;harina de arroz;
+masa de pizza;cereal;;gluten;masa de pizza;masa para pizza

@@ -1,0 +1,171 @@
+# Actividad 2 · SQL: modelo de datos y capa gold
+
+## Objetivo
+
+Reunir productos, recetas y alimentos en una base de datos que responda a lo que hará Pallete: partir de una cesta, proponer recetas que se puedan cocinar a tiempo, decir qué falta y calcular cantidades y nutrición por persona.
+
+El problema, la persona usuaria y la primera versión están en [proyecto.md](../proyecto.md). El motivo de cada decisión, en [decisiones.md](../decisiones.md).
+
+## Qué entra y qué sale
+
+| Capa | Dónde | Contenido |
+|---|---|---|
+| Silver | `data/silver/*.csv` → esquema `silver` | Una tabla por fuente, ya limpia |
+| Reglas del equipo | `data/reglas/*.csv` → esquema `silver` | 240 alimentos, 25 unidades y 14 alérgenos, con sus sinónimos |
+| Modelo | esquema `modelo` | Entidades relacionadas con claves |
+| Gold | esquema `gold` | `producto`, `receta` y `receta_ingrediente`, además de `validacion` y `cobertura` |
+
+El diagrama, las relaciones y el diccionario están en [modelo_datos.md](../modelo_datos.md).
+
+## Cómo se construye
+
+| Orden | Fichero | Qué hace |
+|---|---|---|
+| 1 | [01_crear_tablas.sql](../../sql/01_crear_tablas.sql) | Borra y crea los esquemas, con claves y restricciones |
+| 2 | [base_datos.py](../../src/pallete/base_datos.py) | Copia los CSV en `silver` |
+| 3 | [02_generar_modelo.sql](../../sql/02_generar_modelo.sql) | Une las fuentes de productos y lee cada línea de receta |
+| 4 | [03_generar_gold.sql](../../sql/03_generar_gold.sql) | Calcula las tablas finales |
+| 5 | [04_validar_gold.sql](../../sql/04_validar_gold.sql) | Comprueba el resultado y mide la cobertura |
+| 6 | [05_consultas_ejemplo.sql](../../sql/05_consultas_ejemplo.sql) | Responde a los usos de la web |
+
+Los pasos 1 a 5 se ejecutan con `python -m pallete.base_datos` (unos 15 segundos). Python solo carga ficheros y coordina; todas las transformaciones están en SQL.
+
+**Repetir no duplica.** Cada ejecución reconstruye todo dentro de una transacción: o termina bien entera, o la base se queda como estaba. Se ha ejecutado dos veces sobre la misma base y otra desde cero en Docker. Las tres tablas gold salieron idénticas.
+
+## Las dos uniones importantes
+
+### Productos de AESAN con Open Food Facts
+
+Se unen por código de barras, uno a uno como máximo, porque es clave primaria en las dos tablas. Se usa `LEFT JOIN`: un producto sin pareja no se pierde.
+
+| | Filas |
+|---|---:|
+| Productos antes de unir | 29.573 |
+| Productos después | 29.573 |
+| Con pareja en Open Food Facts | 25.916 (87,6 %) |
+| Sin pareja: se conservan sin alérgenos ni Nutri-Score | 3.657 |
+
+El código solo se usa aquí, por dentro. Nadie tendrá que escribirlo ni escanearlo, y sin Open Food Facts el resto del proceso funciona igual.
+
+### Recetas con productos
+
+No comparten ningún código, así que se unen a través de un **alimento genérico**. «2 cebollas medianas» y una bolsa de cebollas de la tienda apuntan los dos al alimento `cebolla`.
+
+Cada línea se lee en tres pasos. Por ejemplo, «1½ cucharadas soperas de aceite de oliva»:
+
+1. **Cantidad:** 1,5.
+2. **Unidad:** cucharada, unos 12 g.
+3. **Alimento:** `aceite de oliva`. Resultado: 18 g.
+
+Para comparar nombres se quitan acentos, plurales y adjetivos como «picada» o «mediana», y después se exige que coincidan enteros. Se eligió así porque un error de este tipo puede ocultar un alérgeno: es preferible dejar una línea sin reconocer que relacionarla mal.
+
+| | Filas |
+|---|---:|
+| Líneas en silver | 74.782 |
+| Títulos retirados («Para el relleno») | 165 |
+| Líneas en gold | 74.617 |
+| Con alimento reconocido | 59.034 (79,1 %) |
+| Con alimento y gramos | 46.997 (63,0 %) |
+
+Las no reconocidas se conservan con su texto, para que la persona pueda leerlas.
+
+## De dónde sale la nutrición de una receta
+
+BEDCA todavía no está cargada (ver [Pendiente](#limitaciones-y-pendiente)). Mientras tanto, cada alimento usa la **mediana** de los productos que son ese alimento: 138 de AESAN y 70 de Open Food Facts. La mediana es el valor central, y un producto mal etiquetado apenas la mueve.
+
+Se revisaron todas las medianas. Trece alimentos se dejaron sin dato porque la suya no era creíble. Por ejemplo, «sandía» daba 97 kcal porque muchos productos con ese nombre son golosinas.
+
+La nutrición por ración solo aparece si se cumplen dos condiciones, provisionales hasta la actividad 3:
+
+- Se ha podido calcular al menos el 80 % de los ingredientes, sin contar agua, sal, especias y hierbas.
+- No pasa de 2.000 kcal por ración. Suelen ser masas o salsas cuya ficha indica «1 comensal».
+
+**Comprobación a mano.** «Compota de manzana y plátano», para una persona: una manzana de 180 g a 52,4 kcal son 94, y un plátano de 120 g a 122 kcal son 146. Suman 241 kcal con decimales, lo mismo que guarda `gold.receta`.
+
+## Controles de calidad
+
+Las 16 comprobaciones cuentan filas incorrectas. Lo esperado es 0 en todas, y es lo obtenido. Si una falla, la carga se detiene.
+
+| Qué se comprueba | Comprobaciones | Errores |
+|---|---:|---:|
+| Claves sin repetir en las tres tablas | 3 | 0 |
+| Recuentos iguales antes y después de unir | 3 | 0 |
+| Relaciones y campos obligatorios | 4 | 0 |
+| Rangos y coherencia de la nutrición | 4 | 0 |
+| Alérgenos: lo desconocido no aparece como revisado ni como lista vacía | 2 | 0 |
+
+Además, seis [pruebas automáticas](../../tests/test_base_datos.py) ejecutan todo el SQL con unas pocas filas inventadas cuyo resultado se conoce de antemano.
+
+Para ver los resultados en la base: `SELECT * FROM gold.validacion;` y `SELECT * FROM gold.cobertura;`.
+
+| Cobertura | Filas | Total | % |
+|---|---:|---:|---:|
+| Productos con energía | 28.265 | 29.573 | 95,6 |
+| Productos con alérgenos declarados | 7.724 | 29.573 | 26,1 |
+| Productos asociados a un alimento | 5.402 | 29.573 | 18,3 |
+| Recetas aptas para la primera versión | 6.386 | 12.412 | 51,5 |
+| Recetas aptas con nutrición por ración | 2.198 | 6.386 | 34,4 |
+| Recetas aptas con todos los ingredientes reconocidos | 1.985 | 6.386 | 31,1 |
+
+Que solo el 18 % de los productos tenga alimento es esperable: una pizza o unas galletas rellenas no son un ingrediente de receta.
+
+## Muestra de gold
+
+`gold.receta`:
+
+| titulo | minutos | comensales | cobertura_nutricion | kcal_racion | alergenos_detectados | alergenos_revisados |
+|---|---:|---:|---:|---:|---|---|
+| Budín de naranja en licuadora | 45 | 10 | 1,00 | 349 | gluten, huevo, leche | sí |
+| Sopa de champiñones | 45 | 2 | 1,00 | 138 | apio, gluten | sí |
+| Ensalada de naranja y queso fresco | 15 | 1 | 0,60 | | | no |
+
+La tercera enseña por qué hacen falta las dos últimas columnas: lleva queso, pero esa línea no se reconoció. La lista vacía no significa que no tenga alérgenos, y `alergenos_revisados` lo avisa.
+
+`gold.producto`:
+
+| nombre | alimento | energia_kcal | nutriscore | alergenos_declarados |
+|---|---|---:|---|---|
+| HACENDADO CALDO POLLO | caldo de pollo | 5 | b | apio |
+| MILSANI YOGUR SABORES FRESA / LIMON / PINA | | 39 | a | leche |
+
+## Consultas para los usos definidos
+
+**1. ¿Qué puedo cocinar con pasta, tomate triturado, cebolla, atún y ajo, en 30 minutos y sin huevo?**
+Esperado: recetas revisadas, de 30 minutos o menos, con lo que falta. Obtenido:
+
+| titulo | minutos | tengo | necesito | me_falta |
+|---|---:|---:|---:|---|
+| Hogao colombiano | 15 | 2 | 3 | tomate |
+| Hamburguesas vegetarianas de lentejas | 30 | 2 | 3 | lenteja cocida |
+| Salsa roja para carnitas | 15 | 2 | 3 | tomate |
+| Crema de auyama muy fácil | 30 | 2 | 3 | calabaza |
+| Espaguetis a la mantequilla | 30 | 3 | 5 | mantequilla, queso rallado |
+
+Se cumple. También muestra dos mejoras: las salsas salen arriba porque tienen pocos ingredientes, y el tomate triturado no se ofrece como sustituto del fresco.
+
+**2. ¿Cuánto necesito de los espaguetis a la mantequilla si somos tres?**
+Esperado: gramos por ingrediente. Obtenido en parte: 60 g de queso rallado y 45 g de cebolla, pero nada para «1 paquete de Espaguetis». Un paquete no tiene un peso fijo y no se inventa.
+
+**3. ¿Qué tomates fritos declaran menos azúcar?**
+Esperado: una lista ordenada con los alérgenos conocidos. Obtenido: de 4,1 a 4,5 g por 100 g, los cinco con alérgenos «no consta».
+
+**4. ¿Qué recetas usan más grupos de alimentos?**
+Esperado: las más variadas, para el objetivo propuesto. Obtenido: la empanada gallega de xoubas, el solomillo con hojaldre y manzana y una tarta, con nueve grupos. Que salga una tarta indica que contar grupos no basta para medir variedad.
+
+## Qué usará cada fase
+
+| Fase | Tablas |
+|---|---|
+| 3. Estadística | `gold.receta`: tiempo, ingredientes y nutrición por categoría; revisión de los umbrales del 80 % y las 2.000 kcal |
+| 4. Machine learning | `gold.receta` y `gold.receta_ingrediente` como características |
+| Web | Las tres |
+
+## Limitaciones y pendiente
+
+- **Alérgenos:** sirven para descartar recetas y productos, nunca para garantizar que son seguros. Open Food Facts los tiene en una cuarta parte de los productos y puede estar incompleto: hay una galleta que declara huevo y no gluten.
+- **Los pesos son estimaciones del equipo:** los de `data/reglas/` (una cebolla, 150 g; una cucharada, 12 g) necesitan revisión.
+- **La nutrición supone el alimento tal como se vende.** No descuenta pieles ni huesos, ni el aceite de freír que no se consume.
+- **Aves y pan apenas tienen recetas aptas** (1 y 47), porque la fuente de tiempos casi no las incluye.
+- **BEDCA:** falta que quien tenga la copia autorizada ejecute su cuaderno. Después se añadirá como fuente preferente de los alimentos.
+- **Licencia de los tiempos y comensales:** pendiente de consultar con el profesorado. Por eso no se incluye la base en el repositorio.
+- **Motor:** PostgreSQL, pendiente de confirmar con el profesorado.

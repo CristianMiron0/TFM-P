@@ -5,6 +5,8 @@ from pathlib import Path
 RAIZ = Path(__file__).resolve().parents[2]
 BRONZE = RAIZ / "data" / "bronze"
 SILVER = RAIZ / "data" / "silver"
+REGLAS = RAIZ / "data" / "reglas"
+SQL = RAIZ / "sql"
 
 # Originales (bronze): no se modifican nunca.
 AESAN = BRONZE / "alimentos.xlsx"

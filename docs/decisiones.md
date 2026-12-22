@@ -8,6 +8,24 @@ Registro de cambios relevantes y su motivo, del más reciente al más antiguo.
 
 Se elige la idea 6 y se escribe «Pallete». Las entregas 0 y 1 y sus cuadernos conservan «Palette», el nombre que tenían entonces, igual que los ficheros originales de BEDCA.
 
+### Recetas y productos se unen por el nombre del alimento
+
+- **Por qué:** las recetas no tienen códigos de barras. Los dos lados apuntan a una lista propia de 240 alimentos genéricos.
+- **Criterio:** los nombres deben coincidir enteros, sin acentos, plurales ni adjetivos. Una línea sin reconocer se ve; una mal relacionada puede ocultar un alérgeno.
+- **Coste:** queda sin reconocer el 21 % de las líneas. Se mejora añadiendo sinónimos a `data/reglas/alimentos.csv`.
+
+### El código de barras solo completa productos, y es opcional
+
+Une AESAN con Open Food Facts para traer alérgenos y Nutri-Score. Unir por nombre sería menos fiable, porque muchos productos de marcas distintas se llaman igual. Si falta Open Food Facts, el resto funciona.
+
+### La nutrición de un alimento es la mediana de sus productos
+
+Es una solución provisional hasta cargar BEDCA. Los alimentos con una mediana poco creíble se quedan sin dato.
+
+### Un dato que falta se muestra como desconocido
+
+La nutrición de una receta solo aparece con el 80 % de sus ingredientes calculados y hasta 2.000 kcal por ración. Los dos límites son provisionales.
+
 ### PostgreSQL como base de datos
 
 - **Por qué:** comprueba claves y relaciones, varias personas pueden usarla a la vez y sirve tanto para el análisis como para la web. Una futura aplicación móvil consultaría el mismo servidor.

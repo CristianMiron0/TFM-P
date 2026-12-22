@@ -1,7 +1,8 @@
-# Datos: se descargan o se generan. Solo se versionan las reglas de BEDCA y el README.
+# Datos: se descargan o se generan. Solo se versionan las reglas y el README.
 data/*
 !data/README.md
 !data/bedca/
+!data/reglas/
 
 # Credenciales
 .env
