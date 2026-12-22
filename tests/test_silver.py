@@ -64,6 +64,11 @@ def test_off_no_convierte_un_alergeno_desconocido_en_ausencia():
     assert pd.isna(tabla["alergenos"].iloc[0])
 
 
+def test_textos_sin_caracteres_de_control():
+    tabla, _ = limpiar_open_food_facts([pd.DataFrame([fila_off(EAN_A, product_name="Pan\x00  de\nmolde")])])
+    assert tabla["nombre"].iloc[0] == "Pan de molde"
+
+
 def test_minutos():
     textos = pd.Series(["1h 30m", "45 m", "2h", "20 min", "3 a 4 m", None])
     assert a_minutos(textos).tolist() == [90, 45, 120, 20, pd.NA, pd.NA]

@@ -63,10 +63,13 @@ def ean_valido(codigo):
 
 
 def limpiar_textos(tabla):
-    """Deja un solo espacio entre palabras y convierte los textos vacíos en ausentes."""
+    """Deja un solo espacio entre palabras y convierte los textos vacíos en ausentes.
+
+    También quita caracteres de control: Open Food Facts trae alguno y PostgreSQL los rechaza.
+    """
     for campo in tabla.select_dtypes(include=["object", "string"]):
         tabla[campo] = (tabla[campo].astype("string")
-                        .str.replace(r"\s+", " ", regex=True).str.strip().replace("", pd.NA))
+                        .str.replace(r"[\x00-\x1f\s]+", " ", regex=True).str.strip().replace("", pd.NA))
     return tabla
 
 
