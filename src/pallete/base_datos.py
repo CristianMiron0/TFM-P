@@ -16,6 +16,7 @@ from pallete import rutas
 TABLAS = {
     "aesan_productos": rutas.SILVER / "aesan_productos.csv",
     "off_productos": rutas.SILVER / "off_productos.csv",
+    "ciqual_alimentos": rutas.SILVER / "ciqual_alimentos.csv",
     "recetas": rutas.SILVER / "recetas.csv",
     "receta_lineas": rutas.SILVER / "receta_lineas.csv",
     "reglas_alimentos": rutas.REGLAS / "alimentos.csv",
@@ -23,8 +24,9 @@ TABLAS = {
     "reglas_unidades": rutas.REGLAS / "unidades.csv",
     "reglas_alergenos": rutas.REGLAS / "alergenos.csv",
 }
-# Sin Open Food Facts todo funciona, pero los productos no tienen alérgenos ni Nutri-Score.
-OPCIONALES = {"off_productos"}
+# Sin Open Food Facts, los productos no tienen alérgenos ni Nutri-Score. Sin CIQUAL, la
+# nutrición de los alimentos sale solo de los productos. Lo demás funciona igual.
+OPCIONALES = {"off_productos", "ciqual_alimentos"}
 
 
 def ejecutar(conexion, nombre):

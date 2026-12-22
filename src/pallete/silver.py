@@ -5,6 +5,7 @@ Cada ejecución reconstruye los ficheros completos, así que repetirla no duplic
 """
 
 from pallete import rutas
+from pallete.silver_ciqual import leer_ciqual, limpiar_ciqual
 from pallete.silver_productos import (
     leer_aesan, leer_open_food_facts, limpiar_aesan, limpiar_open_food_facts)
 from pallete.silver_recetas import leer_recetas, limpiar_recetas
@@ -21,6 +22,14 @@ def main():
     aesan = limpiar_aesan(leer_aesan())
     guardar(aesan, "aesan_productos.csv")
     print(f"  con los ocho nutrientes: {aesan['nutricion_completa'].sum()}")
+
+    print("CIQUAL")
+    if rutas.CIQUAL.exists():
+        ciqual = limpiar_ciqual(leer_ciqual())
+        guardar(ciqual, "ciqual_alimentos.csv")
+        print(f"  con energía calculada a partir de sus componentes: {ciqual['energia_calculada'].sum()}")
+    else:
+        print("  omitido: falta el original (python -m pallete.descargar ciqual)")
 
     print("Recetas")
     recetas, lineas = limpiar_recetas(*leer_recetas())

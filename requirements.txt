@@ -1,6 +1,7 @@
 # Dependencias directas; pip instala solas las que estas necesitan.
 pandas==3.1.2
 openpyxl==3.1.5
+python-calamine==0.11.0
 matplotlib==3.11.2
 seaborn==0.13.2
 jupyter==1.1.1

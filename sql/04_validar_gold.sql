@@ -43,6 +43,15 @@ FROM (VALUES
      (SELECT count(*) FROM silver.reglas_categorias
       WHERE grupo NOT IN (SELECT grupo FROM modelo.alimento))),
 
+    -- Sin CIQUAL cargada no se comprueba: es una fuente opcional.
+    ('códigos de CIQUAL que no existen o no tienen todos los valores',
+     (SELECT count(*) FROM silver.reglas_alimentos AS r
+      LEFT JOIN silver.ciqual_alimentos AS c ON c.codigo = r.codigo_ciqual
+      WHERE r.codigo_ciqual IS NOT NULL
+        AND EXISTS (SELECT FROM silver.ciqual_alimentos)
+        AND num_nulls(c.energia_kcal, c.grasa_g, c.saturadas_g, c.hidratos_g,
+                      c.azucares_g, c.proteinas_g) > 0)),
+
     -- Rangos.
     ('productos con nutrientes imposibles',
      (SELECT count(*) FROM gold.producto

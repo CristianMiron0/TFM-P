@@ -99,27 +99,41 @@ El alimento se busca primero en la denominación legal, porque el nombre comerci
 
 ## De dónde sale la nutrición de una receta
 
-BEDCA todavía no está cargada (ver [Pendiente](#limitaciones-y-pendiente)). Mientras tanto, cada alimento usa la **mediana** de los productos que son ese alimento: 171 de AESAN y 88 de Open Food Facts. La mediana es el valor central, y un producto mal etiquetado apenas la mueve.
+Cada alimento toma su nutrición de una sola fuente:
 
-Se revisaron todas las medianas. Quince alimentos se dejaron sin dato porque la suya no era creíble. Por ejemplo, «sandía» daba 97 kcal porque muchos productos con ese nombre son golosinas.
+| Fuente | Alimentos | Cuándo |
+|---|---:|---|
+| CIQUAL 2020, la tabla francesa de composición de alimentos | 142 | Frescos y básicos: fruta, verdura, pescado, harina, vino |
+| Mediana de productos de AESAN | 99 | Elaborados y alimentos sin un equivalente claro en CIQUAL |
+| Mediana de productos de Open Food Facts | 62 | Igual, si AESAN tiene pocos productos |
+| Sin dato | 30 | Casi todos, especias y hierbas, que no cuentan en el cálculo |
+
+**Por qué CIQUAL.** Es una tabla oficial de la agencia francesa ANSES, con licencia abierta (CC BY 4.0). Una etiqueta describe un producto y CIQUAL describe el alimento: con etiquetas, el plátano salía a 122 kcal, porque algunos productos llamados «plátano» son aperitivos, y con CIQUAL sale a 90. En lo demás coinciden bastante, lo que da confianza en las dos: zanahoria, 34 y 40; huevo, 141 y 140; arroz, 346 y 352.
+
+**Cómo se une.** El equipo eligió a mano el código de cada alimento, en la columna `codigo_ciqual` de `data/reglas/alimentos.csv`. No se une por nombre porque CIQUAL está en inglés y distingue, por ejemplo, la patata cruda de la cocida.
+
+**Energía calculada.** A muchos alimentos frescos les falta la energía, pero no sus componentes. Se calcula con los factores del Reglamento (UE) 1169/2011: 9 kcal por gramo de grasa, 7 de alcohol, 4 de hidratos o proteínas, 3 de ácidos orgánicos y 2 de fibra. Se comprobó con los 2.297 alimentos que tienen las dos cosas: en el 97 % la diferencia no llega al 5 %.
+
+La mediana es el valor central, y un producto mal etiquetado apenas la mueve. Se revisaron todas, y se descartaron las que no eran creíbles. Por ejemplo, «sandía» daba 97 kcal porque muchos productos con ese nombre son golosinas.
 
 La nutrición por ración solo aparece si se cumplen tres condiciones, provisionales hasta la actividad 3:
 
 - Se ha podido calcular al menos el 80 % de los ingredientes, sin contar agua, sal, especias y hierbas.
-- Los ingredientes sin nutrición no pesan más del 20 % del total. Sin esta regla, una carne con tomate cuya carne no se reconoce mostraba 111 kcal: las del tomate. Afecta a 233 recetas, que ahora se quedan sin dato.
+- Los ingredientes sin nutrición no pesan más del 20 % del total. Sin esta regla, una carne con tomate cuya carne no se reconoce mostraba 111 kcal: las del tomate. Afecta a 225 recetas, que ahora se quedan sin dato.
 - No pasa de 2.000 kcal por ración. Suelen ser masas o salsas cuya ficha indica «1 comensal».
 
-**Comprobación a mano.** «Compota de manzana y plátano», para una persona: una manzana de 180 g a 52,4 kcal son 94, y un plátano de 120 g a 122 kcal son 146. Suman 241 kcal con decimales, lo mismo que guarda `gold.receta`.
+**Comprobación a mano.** «Compota de manzana y plátano», para una persona: una manzana de 180 g a 53,8 kcal son 97, y un plátano de 120 g a 90,5 kcal son 109. Suman 205 kcal con decimales, lo mismo que guarda `gold.receta`.
 
 ## Controles de calidad
 
-Las 18 comprobaciones cuentan filas incorrectas. Lo esperado es 0 en todas, y es lo obtenido. Si una falla, la carga se detiene.
+Las 19 comprobaciones cuentan filas incorrectas. Lo esperado es 0 en todas, y es lo obtenido. Si una falla, la carga se detiene.
 
 | Qué se comprueba | Comprobaciones | Errores |
 |---|---:|---:|
 | Claves sin repetir en las tres tablas | 3 | 0 |
 | Recuentos iguales antes y después de unir | 3 | 0 |
 | Relaciones y campos obligatorios | 4 | 0 |
+| Códigos de CIQUAL: existen y tienen todos los valores | 1 | 0 |
 | Grupos: coinciden con el alimento y existen | 2 | 0 |
 | Rangos y coherencia de la nutrición | 4 | 0 |
 | Alérgenos: lo desconocido no aparece como revisado ni como lista vacía | 2 | 0 |
@@ -135,7 +149,7 @@ Para ver los resultados en la base: `SELECT * FROM gold.validacion;` y `SELECT *
 | Productos con grupo de alimentos | 21.582 | 29.573 | 73,0 |
 | Productos asociados a un alimento | 7.321 | 29.573 | 24,8 |
 | Recetas aptas para la primera versión | 6.386 | 12.412 | 51,5 |
-| Recetas aptas con nutrición por ración | 2.772 | 6.386 | 43,4 |
+| Recetas aptas con nutrición por ración | 3.139 | 6.386 | 49,2 |
 | Recetas aptas con todos los ingredientes reconocidos | 2.761 | 6.386 | 43,2 |
 
 Que solo el 25 % de los productos tenga alimento es esperable: una pizza o unas galletas rellenas no son un ingrediente de receta.
@@ -146,9 +160,9 @@ Que solo el 25 % de los productos tenga alimento es esperable: una pizza o unas 
 
 | titulo | minutos | comensales | cobertura_nutricion | kcal_racion | alergenos_detectados | alergenos_revisados |
 |---|---:|---:|---:|---:|---|---|
-| Budín de naranja en licuadora | 45 | 10 | 1,00 | 347 | gluten, huevo, leche | sí |
-| Sopa de champiñones | 45 | 2 | 1,00 | 137 | apio, gluten | sí |
-| Ensalada de naranja y queso fresco | 15 | 1 | 0,80 | 538 | pescado | no |
+| Budín de naranja en licuadora | 45 | 10 | 1,00 | 348 | gluten, huevo, leche | sí |
+| Sopa de champiñones | 45 | 2 | 1,00 | 145 | apio, gluten | sí |
+| Ensalada de naranja y queso fresco | 15 | 1 | 0,80 | 546 | pescado | no |
 
 La tercera enseña por qué hacen falta las dos últimas columnas: lleva queso, pero esa línea no se reconoció y falta la leche. La lista puede estar incompleta, y `alergenos_revisados` lo avisa.
 
@@ -197,5 +211,6 @@ Esperado: las más variadas, para el primer objetivo. Obtenido: la empanada gall
 - **Los pesos son estimaciones del equipo:** los de `data/reglas/` (una cebolla, 150 g; una cucharada, 12 g; un paquete de pasta, 500 g) necesitan revisión.
 - **La nutrición supone el alimento tal como se vende.** No descuenta pieles ni huesos, ni el aceite de freír que no se consume.
 - **Aves y pan apenas tienen recetas aptas** (1 y 47), porque la fuente de tiempos casi no las incluye.
-- **BEDCA:** falta que quien tenga la copia autorizada ejecute su cuaderno. Después se añadirá como fuente preferente de los alimentos.
+- **CIQUAL es francesa.** Un alimento fresco apenas cambia, pero algunas variedades sí: el melón francés no es el español y se dejó con la mediana.
+- **BEDCA:** ya no bloquea la actividad. Si alguien con la copia autorizada ejecuta su cuaderno, servirá para comparar los valores con una fuente española.
 - **Licencia de los tiempos y comensales:** pendiente de consultar con el profesorado. Por eso no se incluye la base en el repositorio.

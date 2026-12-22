@@ -145,6 +145,10 @@ JOIN silver.reglas_alergenos AS r
   ON lower(btrim(t.valor)) = ANY (string_to_array(r.alias, '|'));
 
 -- ------------------------------------------------------ nutrición de los alimentos
+-- Un alimento fresco o básico toma los valores de CIQUAL si el equipo le ha asignado un
+-- código en data/reglas/alimentos.csv. Los demás, sobre todo elaborados que cambian de un
+-- país a otro (chorizo, tomate frito), usan la mediana de los productos vendidos en España.
+--
 -- La mediana (el valor central) resiste mejor que la media un producto mal etiquetado.
 -- Se prefiere AESAN con cinco productos o más; después, Open Food Facts, que se busca por
 -- nombre; y, si no hay otra cosa, AESAN con tres o cuatro. Con menos, queda sin dato.
@@ -163,7 +167,7 @@ WITH candidatos AS (
     FROM silver.off_productos AS o
     JOIN modelo.alimento_alias AS l ON l.clave = modelo.clave(o.nombre)
     WHERE o.nutricion_completa AND length(o.nombre) < 40
-), medianas AS (
+), medianas AS MATERIALIZED (  -- se calculan una vez, no una por alimento
     SELECT alimento_id, fuente, count(*) AS productos,
            percentile_cont(0.5) WITHIN GROUP (ORDER BY energia_kcal)::numeric AS energia_kcal,
            percentile_cont(0.5) WITHIN GROUP (ORDER BY grasa_g)::numeric AS grasa_g,
@@ -180,10 +184,21 @@ SELECT DISTINCT ON (a.alimento_id)
        m.hidratos_g, m.azucares_g, m.proteinas_g
 FROM modelo.alimento AS a
 JOIN silver.reglas_alimentos AS r ON r.alimento = a.nombre
-JOIN modelo.alimento AS origen ON origen.nombre = r.nutricion_de
-JOIN medianas AS m ON m.alimento_id = origen.alimento_id
-WHERE m.productos >= 5 OR (m.fuente = 'AESAN' AND m.productos >= 3)
-ORDER BY a.alimento_id, (m.productos >= 5) DESC, m.fuente;
+LEFT JOIN silver.reglas_alimentos AS otro ON otro.alimento = r.nutricion_de
+LEFT JOIN modelo.alimento AS origen ON origen.nombre = r.nutricion_de
+CROSS JOIN LATERAL (
+    SELECT 1 AS orden, 'CIQUAL' AS fuente, NULL::bigint AS productos, c.energia_kcal,
+           c.grasa_g, c.saturadas_g, c.hidratos_g, c.azucares_g, c.proteinas_g
+    FROM silver.ciqual_alimentos AS c
+    WHERE c.codigo = COALESCE(r.codigo_ciqual, otro.codigo_ciqual)
+    UNION ALL
+    SELECT CASE WHEN productos >= 5 THEN 2 ELSE 3 END, fuente, productos, energia_kcal,
+           grasa_g, saturadas_g, hidratos_g, azucares_g, proteinas_g
+    FROM medianas
+    WHERE medianas.alimento_id = origen.alimento_id
+      AND (productos >= 5 OR (fuente = 'AESAN' AND productos >= 3))
+) AS m
+ORDER BY a.alimento_id, m.orden, m.fuente;
 
 -- ------------------------------------------------------ recetas
 INSERT INTO modelo.receta

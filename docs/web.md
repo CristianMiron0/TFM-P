@@ -44,7 +44,7 @@ Con el servidor en marcha, <http://localhost:8000/docs> permite probarla.
 2. Cada receta suma la parte de sus ingredientes que ya está en la cesta. Con 2 de 4, 0,5 puntos.
 3. El objetivo suma puntos extra. «Comer más variado» da 0,05 por cada grupo de alimentos que aún no está en la cesta.
 
-Añadir «perder peso» o «ganar músculo» será otra línea en `OBJETIVOS`, dentro de [recomendar.py](../src/pallete/web/recomendar.py). Antes hay que acordar su regla, y solo podrá usar recetas con nutrición: hoy, 2.772 de 6.386.
+Añadir «perder peso» o «ganar músculo» será otra línea en `OBJETIVOS`, dentro de [recomendar.py](../src/pallete/web/recomendar.py). Antes hay que acordar su regla, y solo podrá usar recetas con nutrición: hoy, 3.139 de 6.386.
 
 Esta regla será la referencia que los modelos de la actividad 4 tendrán que superar.
 

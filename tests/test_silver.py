@@ -3,6 +3,7 @@
 import pandas as pd
 import pytest
 
+from pallete.silver_ciqual import COLUMNAS as COLUMNAS_CIQUAL, limpiar_ciqual
 from pallete.silver_productos import (
     COLUMNAS_AESAN, COLUMNAS_OFF, NUTRIENTES, ean_valido, limpiar_aesan,
     limpiar_open_food_facts, normalizar_ean)
@@ -93,3 +94,18 @@ def test_recetas_se_unen_por_direccion_sin_multiplicar_filas():
     assert recetas["minutos"].tolist() == [90, pd.NA]
     assert lineas["texto"].tolist() == ["1 cebolla", "Sal"]
     assert "Recipe_author" not in recetas
+
+
+def test_ciqual_lee_sus_simbolos_y_calcula_la_energia_que_falta():
+    def fila(*valores):
+        return dict(zip(COLUMNAS_CIQUAL, valores))
+    # código, nombre, grupo, kcal, grasa, saturadas, hidratos, azúcares, proteínas, fibra, alcohol, ácidos
+    tabla = limpiar_ciqual(pd.DataFrame([
+        fila(1, "Con energía", "g", "80,5", "0,18", "traces", "16,2", "< 0,5", "2,16", "1,8", "0", "-"),
+        fila(2, "Sin energía", "g", "-", "1", "-", "10", "-", "2", "3", "1", "2"),
+        fila(3, "Sin grasa", "g", "-", "< 0,5", "-", "0", "-", "-", "0", "0", "-")]))
+    assert tabla["energia_kcal"].iloc[:2].tolist() == [80.5, 9 + 40 + 8 + 6 + 7 + 6]
+    assert tabla["energia_calculada"].tolist() == [False, True, False]
+    assert tabla["azucares_g"].iloc[0] == 0 and pd.isna(tabla["azucares_g"].iloc[1])
+    # Sin grasa no hay saturadas, pero sin proteínas conocidas no se puede calcular la energía.
+    assert tabla["saturadas_g"].iloc[2] == 0 and pd.isna(tabla["energia_kcal"].iloc[2])

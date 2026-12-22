@@ -26,6 +26,14 @@ CREATE TABLE silver.off_productos (
     nutricion_completa boolean NOT NULL
 );
 
+-- Alimentos genéricos de CIQUAL (ANSES, Francia), por 100 g.
+CREATE TABLE silver.ciqual_alimentos (
+    codigo integer PRIMARY KEY, nombre text NOT NULL, grupo text,
+    energia_kcal numeric, grasa_g numeric, saturadas_g numeric, hidratos_g numeric,
+    azucares_g numeric, proteinas_g numeric, fibra_g numeric, alcohol_g numeric,
+    energia_calculada boolean NOT NULL  -- la tabla no la daba y sale de sus componentes
+);
+
 CREATE TABLE silver.recetas (
     receta_id integer PRIMARY KEY, titulo text NOT NULL, categoria text NOT NULL,
     subcategoria text NOT NULL, ingredientes_texto text NOT NULL, pasos text NOT NULL,
@@ -45,6 +53,7 @@ CREATE TABLE silver.reglas_alimentos (
     gramos_taza numeric,  -- taza o vaso; solo si no son los 200 g generales de `unidades.csv`
     alergenos text,
     nutricion_de text,  -- alimento cuya mediana se usa; vacío si ninguna es creíble
+    codigo_ciqual integer,  -- alimento equivalente en CIQUAL, elegido a mano
     alias text
 );
 
@@ -79,13 +88,14 @@ CREATE TABLE modelo.alimento_alias (
     alimento_id integer NOT NULL REFERENCES modelo.alimento
 );
 
--- Nutrición por 100 g de un alimento genérico: la mediana de los productos que son ese alimento.
+-- Nutrición por 100 g de un alimento genérico: la de CIQUAL o la mediana de sus productos.
 CREATE TABLE modelo.alimento_nutricion (
     alimento_id integer PRIMARY KEY REFERENCES modelo.alimento,
-    fuente text NOT NULL CHECK (fuente IN ('AESAN', 'Open Food Facts')),
-    productos integer NOT NULL CHECK (productos >= 3),
+    fuente text NOT NULL CHECK (fuente IN ('CIQUAL', 'AESAN', 'Open Food Facts')),
+    productos integer CHECK (productos >= 3),  -- cuántos forman la mediana; vacío en CIQUAL
     energia_kcal numeric NOT NULL, grasa_g numeric NOT NULL, saturadas_g numeric NOT NULL,
-    hidratos_g numeric NOT NULL, azucares_g numeric NOT NULL, proteinas_g numeric NOT NULL
+    hidratos_g numeric NOT NULL, azucares_g numeric NOT NULL, proteinas_g numeric NOT NULL,
+    CHECK ((fuente = 'CIQUAL') = (productos IS NULL))
 );
 
 CREATE TABLE modelo.unidad_alias (
