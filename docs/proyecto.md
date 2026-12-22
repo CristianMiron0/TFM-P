@@ -15,7 +15,7 @@ Pallete acompaña la compra online. Relaciona lo que la persona añade a la cest
 3. Recetas que aprovechan la cesta y respetan el tiempo disponible.
 4. Lista de ingredientes que faltan, ajustada a los comensales.
 
-**Objetivo inicial propuesto, pendiente de acordar en el equipo:** comer con más variedad. Se puede medir por grupos de alimentos y no promete resultados físicos.
+**Primer objetivo:** comer con más variedad. Se puede medir por grupos de alimentos y no promete resultados físicos.
 
 ## Qué queda para después
 
@@ -23,6 +23,7 @@ Pallete acompaña la compra online. Relaciona lo que la persona añade a la cest
 |---|---|---|
 | Aprender los gustos | Actividad 4 | Hacen falta datos previos para entrenar |
 | Consejos redactados por un LLM | Actividad 6 | Tiene su propio módulo |
+| Más objetivos: perder peso, ganar músculo | Tras el primero | Cada uno cambia qué se propone y necesita sus propias reglas |
 | Varios perfiles por hogar | Tras el núcleo | Ampliación |
 | Aplicación móvil | Si hay tiempo | La web se diseñará para poder reutilizar su servidor |
 

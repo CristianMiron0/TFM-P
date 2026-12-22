@@ -8,6 +8,10 @@ Registro de cambios relevantes y su motivo, del más reciente al más antiguo.
 
 Se elige la idea 6 y se escribe «Pallete». Las entregas 0 y 1 y sus cuadernos conservan «Palette», el nombre que tenían entonces, igual que los ficheros originales de BEDCA.
 
+### El primer objetivo es comer con más variedad
+
+Se puede medir por grupos de alimentos y no promete resultados físicos. Después se añadirán otros, como perder peso o ganar músculo. El objetivo elegido determinará qué se propone, sin crear una aplicación ni un modelo para cada uno.
+
 ### Recetas y productos se unen por el nombre del alimento
 
 - **Por qué:** las recetas no tienen códigos de barras. Los dos lados apuntan a una lista propia de 240 alimentos genéricos.
@@ -31,7 +35,7 @@ La nutrición de una receta solo aparece con el 80 % de sus ingredientes calcula
 - **Por qué:** comprueba claves y relaciones, varias personas pueden usarla a la vez y sirve tanto para el análisis como para la web. Una futura aplicación móvil consultaría el mismo servidor.
 - **Alternativas:** SQLite es más fácil de instalar, pero menos estricta con los tipos. DuckDB es excelente para analizar, pero no está pensada para atender una web con varios usuarios.
 - **Coste:** hay que instalarla o arrancarla con Docker.
-- **Pendiente:** la guía pide el motor trabajado o acordado en el módulo. Hay que confirmarlo con el profesorado.
+- **Acordado:** el profesorado acepta cualquier base de datos SQL.
 
 ### Una nueva silver, generada con código en `src/`
 

@@ -150,7 +150,7 @@ Esperado: gramos por ingrediente. Obtenido en parte: 60 g de queso rallado y 45 
 Esperado: una lista ordenada con los alérgenos conocidos. Obtenido: de 4,1 a 4,5 g por 100 g, los cinco con alérgenos «no consta».
 
 **4. ¿Qué recetas usan más grupos de alimentos?**
-Esperado: las más variadas, para el objetivo propuesto. Obtenido: la empanada gallega de xoubas, el solomillo con hojaldre y manzana y una tarta, con nueve grupos. Que salga una tarta indica que contar grupos no basta para medir variedad.
+Esperado: las más variadas, para el primer objetivo. Obtenido: la empanada gallega de xoubas, el solomillo con hojaldre y manzana y una tarta, con nueve grupos. Que salga una tarta indica que contar grupos no basta para medir variedad.
 
 ## Qué usará cada fase
 
@@ -168,4 +168,3 @@ Esperado: las más variadas, para el objetivo propuesto. Obtenido: la empanada g
 - **Aves y pan apenas tienen recetas aptas** (1 y 47), porque la fuente de tiempos casi no las incluye.
 - **BEDCA:** falta que quien tenga la copia autorizada ejecute su cuaderno. Después se añadirá como fuente preferente de los alimentos.
 - **Licencia de los tiempos y comensales:** pendiente de consultar con el profesorado. Por eso no se incluye la base en el repositorio.
-- **Motor:** PostgreSQL, pendiente de confirmar con el profesorado.
