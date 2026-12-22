@@ -1,0 +1,10 @@
+# Dependencias directas; pip instala solas las que estas necesitan.
+pandas==3.1.2
+openpyxl==3.1.5
+matplotlib==3.11.2
+seaborn==0.13.2
+jupyter==1.1.1
+ipykernel==7.4.0
+pytest==9.1.1
+# Instala el paquete src/pallete en modo editable.
+-e .

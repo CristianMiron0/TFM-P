@@ -128,7 +128,7 @@ Ahora bien, todos los datos nos seran utiles? Open Food Facts no deja de ser una
 
 ### Archivos del proyecto
 
-- Dataset original: `/data/bronze/en.openfoodfacts.org.products.csv.gz`.
+- Dataset original: `data/bronze/en.openfoodfacts.org.products.csv.gz`.
 - Dataset limpio: `data/silver/openfoodfacts_spain_silver.tsv.gz`.
 - Cuaderno de análisis y limpieza: `notebooks/openFoodFacts.ipynb`.
 - Origen y condiciones de uso: `data/README.md`.
@@ -149,3 +149,18 @@ Ahora bien, todos los datos nos seran utiles? Open Food Facts no deja de ser una
 **Limitación:** la selección favorece a los alimentos mejor documentados, especialmente en azúcares: un ingrediente excluido no tiene por qué carecer de ese nutriente. Completo no significa validado: persiste en la muestra la alerta de champiñones en conserva (azúcares superiores a los hidratos declarados).
 
 [Cuaderno y validaciones](../../notebooks/alimentos_bedca.ipynb) · [Entradas y reproducción](../../data/README.md#alimentos-bedca)
+
+## Revisión posterior, antes de SQL (22/12/2026)
+
+Lo anterior describe la entrega original y se conserva como evidencia. Al preparar SQL vimos que aquellas tablas no se podían relacionar entre sí, y generamos una nueva versión de silver con `python -m pallete.silver`:
+
+| Fuente | Problema para SQL | Cambio | Antes | Ahora |
+|---|---|---|---:|---:|
+| AESAN | Sin código de barras ni categoría. Al exigir los ocho nutrientes, frutas, hortalizas y legumbres pasaban de 2.383 a 931. | Se conservan código, categoría y todos los productos. | 27.813 | 29.573 |
+| Open Food Facts | Sin marca, azúcares ni hidratos. Los códigos perdían los ceros iniciales. | Se eligen las columnas por nombre y se valida el código. | 245.129 | 344.582 |
+| Recetas | Sin tiempo ni comensales. Los ingredientes estaban pegados en un solo texto. | Se unen con una segunda fuente y se retira el autor. | 12.412 | 12.412 |
+| BEDCA | Solo 142 alimentos para reconocer ingredientes. | El cuaderno guarda también el catálogo completo. | 142 | 969 (pendiente de ejecutar) |
+
+Con el código recuperado, **25.916 de los 29.573 productos de AESAN (88 %) aparecen también en Open Food Facts**. De ellos, 8.121 declaran alérgenos.
+
+De las 364.600 filas de España en Open Food Facts se descartan 20.006 con un código de barras no válido (en la muestra revisada, sobre todo códigos internos o de peso) y 12 repetidas. También se vacían 422 valores imposibles, como más de 100 g de un nutriente en 100 g de producto.

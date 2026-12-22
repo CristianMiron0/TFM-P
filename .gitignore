@@ -1,0 +1,24 @@
+# Datos: se descargan o se generan. Solo se versionan las reglas de BEDCA y el README.
+data/*
+!data/README.md
+!data/bedca/
+
+# Credenciales
+.env
+.env.*
+!.env.example
+
+# Python y Jupyter
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ipynb_checkpoints/
+.venv/
+venv/
+
+# Sistema y editores
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

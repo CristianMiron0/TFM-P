@@ -1,4 +1,34 @@
-Aqui se incluyen las intrucciones para los datos
+# Datos de Pallete
+
+Los datos no se versionan: se descargan o se generan. Solo están en el repositorio las reglas de revisión de `data/bedca/`.
+
+## Preparar los datos para SQL
+
+Desde la raíz del repositorio, con las dependencias instaladas:
+
+```bash
+python -m pallete.descargar                    # AESAN y las dos fuentes de recetas
+python -m pallete.descargar open_food_facts    # opcional: unos 1,6 GB
+python -m pallete.silver                       # genera data/silver/
+```
+
+BEDCA se genera con su cuaderno, porque necesita la copia autorizada del equipo (ver [Alimentos BEDCA](#alimentos-bedca)).
+
+| Fichero en `data/silver/` | Una fila es | Clave | Filas |
+|---|---|---|---:|
+| `aesan_productos.csv` | un producto vendido en España en 2022 | `ean` | 29.573 |
+| `off_productos.csv` | un producto de Open Food Facts asociado a España | `ean` | 344.582 |
+| `recetas.csv` | una receta | `receta_id` (`url` también es única) | 12.412 |
+| `receta_lineas.csv` | una línea de ingredientes de una receta | `receta_id` + `linea` | 74.782 |
+| `bedca_alimentos.csv` | un alimento genérico | `bedca_id` | 969 |
+
+Los recuentos son de las descargas del 22/12/2026. Open Food Facts cambia a diario, así que el suyo variará. El de BEDCA es el esperado: el paso nuevo se ha probado con datos ficticios, pero falta ejecutarlo con la copia del equipo.
+
+Formato común: UTF-8, separador `;`, nutrientes por 100 g o 100 ml. Una casilla vacía significa «no lo sabemos», nunca cero. En particular, `alergenos` vacío **no** significa que el producto no lleve alérgenos.
+
+`receta_id` se asigna por orden del fichero original. Es estable mientras no cambie ese fichero; para enlazar con otras fuentes se usa `url`.
+
+Los cuadernos describen la limpieza de la actividad 1 y generan sus propios ficheros. Lo que alimenta SQL es la tabla anterior. El motivo está en [docs/decisiones.md](../docs/decisiones.md).
 
 ## AESAN - DATOS PARA LA CESTA DE LA COMPRA 
 ## Fuente
@@ -8,10 +38,10 @@ Aqui se incluyen las intrucciones para los datos
 - Página de descarga: https://www.aesan.gob.es/va/datos-abiertos/alimentos-y-bebidas
 - Método de obtención: descarga manual desde Datos abiertos → Alimentos y bebidas.
 - Fecha de descarga: 03/12/2026.
-- Original conservado: `data/raw/Alimentos.xlsx`. Archivo que lee el cuaderno: `data/alimentos.xlsx`. Todas las rutas escritas como `data/...` parten de la raíz de Palette.
+- Original conservado: `data/bronze/alimentos.xlsx`, que es el que lee el cuaderno. Todas las rutas escritas como `data/...` parten de la raíz de Pallete.
 - Hoja: `DATOS`
 - Columnas: 19.
-- Registros: **29.573** antes de aplicar filtros. Hemos comparado la hoja `DATOS` del [Excel publicado por AESAN](https://www.aesan.gob.es/va/dam/jcr:5f9691b8-10dc-4c23-9963-9b4e829308eb/BasedatosWeb.xlsx) con la del archivo usado en el cuaderno (`data/alimentos.xlsx`). Al leer ambas con `header=1`, coinciden las 19 columnas y todos sus valores, en el mismo orden. El recuento excluye el título y los encabezados.
+- Registros: **29.573** antes de aplicar filtros. Hemos comparado la hoja `DATOS` del [Excel publicado por AESAN](https://www.aesan.gob.es/va/dam/jcr:5f9691b8-10dc-4c23-9963-9b4e829308eb/BasedatosWeb.xlsx) con la del archivo usado en el cuaderno (`data/bronze/alimentos.xlsx`). Al leer ambas con `header=1`, coinciden las 19 columnas y todos sus valores, en el mismo orden. El recuento excluye el título y los encabezados.
 
 ## Cobertura y limitaciones
 
@@ -21,18 +51,18 @@ Esta fuente describe productos comercializados; no debe confundirse con una tabl
 
 **Frecuencia:** conocemos el año de recogida (2022), pero no hemos confirmado cada cuánto se recogen nuevos datos, cuándo se actualiza el Excel ni cuánto tiempo pasa hasta su publicación. Sirve como primera muestra para la cesta, no como inventario actual de una tienda.
 
-**Privacidad:** las columnas describen productos, marcas e ingredientes; no recogen las compras ni los hábitos de personas usuarias de Palette. El EAN del original identifica un producto, no a una persona. Para repetir esta actividad no se necesitan cuentas de clientes, historiales de compra ni credenciales.
+**Privacidad:** las columnas describen productos, marcas e ingredientes; no recogen las compras ni los hábitos de personas usuarias de Pallete. El EAN del original identifica un producto, no a una persona. Para repetir esta actividad no se necesitan cuentas de clientes, historiales de compra ni credenciales.
 
 ## Condiciones de reutilización
 
-El [aviso legal de AESAN](https://www.aesan.gob.es/aviso-legal) permite, salvo indicación expresa en contrario, reproducir total o parcialmente, modificar, distribuir y comunicar la información para usos comerciales y no comerciales. Esto cubre el análisis académico, la limpieza y la publicación de muestras bajo esas condiciones. Hay que citar la fuente, mencionar la fecha de última actualización del documento y no desnaturalizar su contenido. El CSV limpio es una transformación de Palette, no una publicación oficial de AESAN.
+El [aviso legal de AESAN](https://www.aesan.gob.es/aviso-legal) permite, salvo indicación expresa en contrario, reproducir total o parcialmente, modificar, distribuir y comunicar la información para usos comerciales y no comerciales. Esto cubre el análisis académico, la limpieza y la publicación de muestras bajo esas condiciones. Hay que citar la fuente, mencionar la fecha de última actualización del documento y no desnaturalizar su contenido. El CSV limpio es una transformación de Pallete, no una publicación oficial de AESAN.
 
 La fecha de descarga y el año de los datos no son la fecha de última actualización del Excel. Esta última no está confirmada aquí. Para compartir una copia, comprueba la fecha y si el recurso tiene condiciones particulares; mientras tanto, se puede facilitar el enlace oficial y los pasos siguientes.
 
 ## Cómo reproducir la tabla limpia
 
-1. Desde la página de AESAN enlazada arriba, descarga el Excel de composición de alimentos y bebidas comercializados en España en 2022. Guárdalo sin modificar como `data/raw/Alimentos.xlsx` y deja una copia en `data/alimentos.xlsx`. Si ya tienes la muestra documentada, utiliza esa: no hace falta volver a descargarla.
-2. Abre la carpeta **Palette** en VS Code con soporte para Jupyter. En el entorno de Python que usarás para el cuaderno, instala las dependencias. Esta actividad se ejecutó con Python 3.13.9 y estas versiones:
+1. Desde la página de AESAN enlazada arriba, descarga el Excel de composición de alimentos y bebidas comercializados en España en 2022. Guárdalo sin modificar como `data/bronze/alimentos.xlsx`. Si ya tienes la muestra documentada, utiliza esa: no hace falta volver a descargarla.
+2. Abre la carpeta **Pallete** en VS Code con soporte para Jupyter. En el entorno de Python que usarás para el cuaderno, instala las dependencias. Esta actividad se ejecutó con Python 3.13.9 y estas versiones:
 
    ```bash
    python -m pip install pandas==3.1.2 openpyxl==3.1.5 matplotlib==3.11.2 ipykernel==7.4.0
@@ -85,7 +115,7 @@ En particular, se debe:
 - Indicar si se han realizado modificaciones sobre los datos originales.
 - No imponer restricciones adicionales que limiten los usos permitidos por la licencia.
 
-Por tanto, la licencia permite utilizar y transformar el dataset para el desarrollo de Palette, manteniendo el reconocimiento de la fuente original.
+Por tanto, la licencia permite utilizar y transformar el dataset para el desarrollo de Pallete, manteniendo el reconocimiento de la fuente original.
 
 ## Protección y privacidad
 
@@ -93,7 +123,7 @@ El conjunto de datos contiene información sobre recetas: títulos, autores, cat
 
 No contiene información sobre compradores, consumidores ni hábitos alimentarios individuales.
 
-La variable `Recipe_author` identifica a los autores asociados a las recetas y puede incluir nombres de personas. Esta información debe tratarse de acuerdo con las condiciones aplicables a los datos personales, evitando utilizarla si no resulta necesaria para el funcionamiento de Palette.
+La variable `Recipe_author` identifica a los autores asociados a las recetas y puede incluir nombres de personas. Esta información debe tratarse de acuerdo con las condiciones aplicables a los datos personales, evitando utilizarla si no resulta necesaria para el funcionamiento de Pallete.
 
 Para el análisis nutricional de las recetas, las variables relevantes son principalmente los ingredientes y la información de elaboración. No es necesario conservar la identidad de los autores para este objetivo.
 
@@ -115,12 +145,23 @@ El conjunto de datos contiene siete variables:
 | `Recipe` | Instrucciones de elaboración de la receta, organizadas por pasos. |
 | `Source` | Enlace a la página original de la receta. |
 
-Las variables de ingredientes y elaboración son las más relevantes para Palette, ya que permiten identificar los alimentos que componen cada preparación.
+Las variables de ingredientes y elaboración son las más relevantes para Pallete, ya que permiten identificar los alimentos que componen cada preparación.
 
 Sin embargo, el dataset no proporciona de forma estructurada las cantidades normalizadas de cada ingrediente ni la información nutricional de las recetas. Para calcular la composición nutricional será necesario procesar los ingredientes y relacionarlos con otras fuentes de información nutricional.
 
 La granularidad es compatible con el análisis a nivel de receta, pero será necesario revisar la estructura de los ingredientes para determinar hasta qué punto pueden identificarse y relacionarse de forma fiable con otras fuentes.
 
+
+## RECETASDELAABUEL@ - TIEMPO Y COMENSALES
+
+- **Recurso:** [RecetasDeLaAbuel@](https://huggingface.co/datasets/somosnlp/RecetasDeLaAbuela), creado en el Hackathon SomosNLP de 2024.
+- **Fichero:** `recetasdelaabuela.csv` (20.085 filas y 19 columnas), guardado en `data/bronze/`. **Fecha de descarga:** 22/12/2026.
+- **Para qué se usa:** aporta duración, comensales y los ingredientes separados en una lista. Nuestra fuente principal no tiene esos datos.
+- **Cómo se une:** las dos proceden de recetasgratis.net y se unen por la dirección web. Coinciden 8.867 de 12.412 recetas, y 6.386 tienen tiempo y comensales.
+- **Por qué no `main.csv`:** ese fichero del mismo recurso perdió minutos. Por ejemplo, «1h 30m» aparece como «01:00».
+- **Cobertura:** muy desigual. Solo 1 de las 1.256 recetas de «Aves y caza» tiene tiempo, y en «Pan y bollería» lo tiene un 3 %.
+- **Condiciones de uso, pendientes de aclarar:** la ficha indica la licencia «openrail» sin explicar qué permite, y los datos se obtuvieron por *web scraping*. Hasta consultarlo con el profesorado, no se redistribuyen ni el original ni las tablas derivadas.
+- **Privacidad:** no se utilizan datos de autores.
 
 ## OPEN FOOD FACTS
 ## Fuente
@@ -156,7 +197,7 @@ Los datos de Open Food Facts se distribuyen bajo licencias abiertas: la estructu
 
   ## Proteccion y privacidad
 
-Privacidad: las columnas describen productos, marcas, ingredientes e información nutricional; no recogen las compras ni los hábitos de personas usuarias de Palette. El código de barras (EAN/GTIN) identifica un artículo comercial, no a una persona.
+Privacidad: las columnas describen productos, marcas, ingredientes e información nutricional; no recogen las compras ni los hábitos de personas usuarias de Pallete. El código de barras (EAN/GTIN) identifica un artículo comercial, no a una persona.
 
 El archivo original se conserva en la capa Bronze y las transformaciones se realizan sobre una copia posteriormente catalogada como Silver, manteniendo separada la fuente original de los datos procesados.
 
