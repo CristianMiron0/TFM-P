@@ -43,8 +43,10 @@ CREATE INDEX ON gold.receta_ingrediente (alimento_id);
 -- ------------------------------------------------------ gold.receta
 -- Una fila por receta. La nutrición es una estimación por ración con los ingredientes en
 -- crudo, y solo se muestra si se pudo calcular al menos el 80 % de los ingredientes que
--- cuentan. Tampoco se muestra si pasa de 2.000 kcal por ración: suele ser una masa o una
--- salsa cuya ficha dice «1 comensal». Los dos límites son provisionales hasta la actividad 3.
+-- cuentan y lo que falta no pesa más del 20 %: sin esto, una carne con tomate cuya carne no
+-- se reconoce tendría solo las calorías del tomate. Tampoco se muestra si pasa de 2.000 kcal
+-- por ración: suele ser una masa o una salsa cuya ficha dice «1 comensal». Los tres límites
+-- son provisionales hasta la actividad 3.
 CREATE TABLE gold.receta AS
 WITH lineas AS (
     SELECT i.receta_id,
@@ -53,6 +55,8 @@ WITH lineas AS (
            count(DISTINCT i.grupo) FILTER (WHERE NOT i.es_basico) AS grupos_distintos,
            round(count(*) FILTER (WHERE NOT i.es_basico AND i.gramos * n.energia_kcal IS NOT NULL)::numeric
                  / NULLIF(count(*) FILTER (WHERE NOT i.es_basico), 0), 2) AS cobertura_nutricion,
+           COALESCE(sum(i.gramos) FILTER (WHERE NOT i.es_basico AND n.energia_kcal IS NULL)
+                    / NULLIF(sum(i.gramos) FILTER (WHERE NOT i.es_basico), 0), 0) AS peso_sin_nutricion,
            sum(i.gramos * n.energia_kcal / 100) AS energia_kcal,
            sum(i.gramos * n.grasa_g / 100) AS grasa_g,
            sum(i.gramos * n.saturadas_g / 100) AS saturadas_g,
@@ -87,7 +91,7 @@ SELECT r.receta_id, r.titulo, r.categoria, r.subcategoria, r.minutos, r.comensal
 FROM modelo.receta AS r
 LEFT JOIN lineas AS l USING (receta_id)
 LEFT JOIN alergenos AS a USING (receta_id)
--- Si no se cumplen las dos condiciones, esta unión no encuentra fila y la nutrición queda vacía.
+-- Si no se cumplen las tres condiciones, esta unión no encuentra fila y la nutrición queda vacía.
 LEFT JOIN LATERAL (
     SELECT round(l.energia_kcal / r.comensales) AS kcal_racion,
            round(l.grasa_g / r.comensales, 1) AS grasa_racion_g,
@@ -95,7 +99,8 @@ LEFT JOIN LATERAL (
            round(l.hidratos_g / r.comensales, 1) AS hidratos_racion_g,
            round(l.azucares_g / r.comensales, 1) AS azucares_racion_g,
            round(l.proteinas_g / r.comensales, 1) AS proteinas_racion_g
-    WHERE l.cobertura_nutricion >= 0.8 AND l.energia_kcal <= 2000 * r.comensales
+    WHERE l.cobertura_nutricion >= 0.8 AND l.peso_sin_nutricion <= 0.2
+      AND l.energia_kcal <= 2000 * r.comensales
 ) AS n ON true;
 
 ALTER TABLE gold.receta ADD PRIMARY KEY (receta_id);

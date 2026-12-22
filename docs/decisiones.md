@@ -24,9 +24,9 @@ Se puede medir por grupos de alimentos y no promete resultados físicos. Despué
 
 ### Recetas y productos se unen por el nombre del alimento
 
-- **Por qué:** las recetas no tienen códigos de barras. Los dos lados apuntan a una lista propia de 277 alimentos genéricos.
+- **Por qué:** las recetas no tienen códigos de barras. Los dos lados apuntan a una lista propia de 333 alimentos genéricos.
 - **Criterio:** los nombres deben coincidir enteros, sin acentos, plurales ni adjetivos. Una línea sin reconocer se ve; una mal relacionada puede ocultar un alérgeno.
-- **Coste:** queda sin reconocer el 20 % de las líneas. Se mejora añadiendo sinónimos a `data/reglas/alimentos.csv`.
+- **Coste:** queda sin reconocer el 17 % de las líneas. Se mejora añadiendo sinónimos a `data/reglas/alimentos.csv`.
 
 ### El grupo de un producto puede salir de su sección en la tienda
 
@@ -44,7 +44,12 @@ Es una solución provisional hasta cargar BEDCA. Los alimentos con una mediana p
 
 ### Un dato que falta se muestra como desconocido
 
-La nutrición de una receta solo aparece con el 80 % de sus ingredientes calculados y hasta 2.000 kcal por ración. Los dos límites son provisionales.
+La nutrición de una receta solo aparece con el 80 % de sus ingredientes calculados, si lo que falta no pesa más del 20 % y hasta 2.000 kcal por ración. Los tres límites son provisionales.
+
+### El peso escrito en la receta manda sobre el estimado
+
+- **Por qué:** «1 lata de tomate (500 gr)» ya dice cuánto pesa. Solo si no lo dice se usa el envase típico de `data/reglas/alimentos.csv`.
+- **Límite:** los envases típicos son estimaciones. Sin un tamaño habitual, o con más de cuatro envases, no se calculan los gramos.
 
 ### PostgreSQL como base de datos
 

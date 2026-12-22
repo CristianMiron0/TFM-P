@@ -41,6 +41,8 @@ CREATE TABLE silver.receta_lineas (
 -- Reglas escritas por el equipo (data/reglas/).
 CREATE TABLE silver.reglas_alimentos (
     alimento text PRIMARY KEY, grupo text NOT NULL, gramos_unidad numeric,
+    gramos_envase numeric,  -- lata, bote o paquete típico; vacío si no hay un tamaño claro
+    gramos_taza numeric,  -- taza o vaso; solo si no son los 200 g generales de `unidades.csv`
     alergenos text,
     nutricion_de text,  -- alimento cuya mediana se usa; vacío si ninguna es creíble
     alias text
@@ -67,6 +69,8 @@ CREATE TABLE modelo.alimento (
     nombre text NOT NULL UNIQUE,
     grupo text NOT NULL,
     gramos_unidad numeric CHECK (gramos_unidad > 0),
+    gramos_envase numeric CHECK (gramos_envase > 0),
+    gramos_taza numeric CHECK (gramos_taza > 0),
     alergenos text[] NOT NULL
 );
 

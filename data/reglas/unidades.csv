@@ -22,5 +22,10 @@ rama;;rama|ramas|ramita|ramitas|ramito|ramitos|ramillete|tallo|tallos
 hoja;;hoja|hojas
 manojo;;manojo|manojos
 trozo;;trozo|trozos|rodaja|rodajas|filete|filetes|lamina|laminas
-envase;;lata|latas|paquete|paquetes|bote|botes|tarro|tarros|sobre|sobres|bolsa|bolsas|botella|botellas|barra|barras|cubilete|cubiletes|caja|cajas|tableta|tabletas|cubo|cubos
+envase;;lata|latas|paquete|paquetes|bote|botes|tarro|tarros|bolsa|bolsas|botella|botellas|caja|cajas
+sobre;;sobre|sobres
+barra;;barra|barras|tableta|tabletas
+cubo;;cubo|cubos
+cubilete;30;cubilete|cubiletes
+gota;0.05;gota|gotas
 cabeza;;cabeza|cabezas
