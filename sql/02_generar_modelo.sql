@@ -45,8 +45,9 @@ LANGUAGE sql IMMUTABLE AS $$
 $$;
 
 -- ------------------------------------------------------ alimentos y alias
-INSERT INTO modelo.alimento (nombre, grupo, gramos_unidad, alergenos)
-SELECT alimento, grupo, gramos_unidad, COALESCE(string_to_array(alergenos, ','), '{}')
+INSERT INTO modelo.alimento (nombre, grupo, gramos_unidad, gramos_envase, gramos_taza, alergenos)
+SELECT alimento, grupo, gramos_unidad, gramos_envase, gramos_taza,
+       COALESCE(string_to_array(alergenos, ','), '{}')
 FROM silver.reglas_alimentos
 ORDER BY alimento COLLATE "C";  -- mismo identificador en cualquier ordenador
 
@@ -234,10 +235,25 @@ LEFT JOIN modelo.alimento_alias AS primera
 LEFT JOIN modelo.alimento AS a
        ON a.alimento_id = COALESCE(exacto.alimento_id, primera.alimento_id)
 CROSS JOIN LATERAL (
+    SELECT replace(partes[1], ',', '.')::numeric
+           * CASE WHEN partes[2] LIKE 'k%' THEN 1000 ELSE 1 END AS gramos
+    FROM (SELECT regexp_match(lower(c.texto),
+                              '\(\s*(?:de |unos )?(\d+(?:[.,]\d+)?) ?(kg|gramos|grs|gr|g|ml)\y')) AS t (partes)
+) AS escrito
+CROSS JOIN LATERAL (
     SELECT CASE
+        -- «1 lata de tomate (400 g)»: lo que dice el texto vale más que cualquier estimación.
+        -- Con «cada uno» o «cada lata» es el peso de una pieza; si no, el de toda la línea.
+        WHEN escrito.gramos IS NOT NULL
+             AND COALESCE(c.unidad, '') NOT IN ('gramo', 'kilogramo', 'mililitro', 'centilitro', 'litro')
+            THEN escrito.gramos * CASE WHEN c.texto ~* '\ycada\y' THEN c.cantidad ELSE 1 END
+        -- Una taza o un vaso de harina pesan menos que los de agua.
+        WHEN c.unidad IN ('taza', 'vaso') AND a.gramos_taza IS NOT NULL THEN c.cantidad * a.gramos_taza
         WHEN c.gramos_por_unidad IS NOT NULL THEN c.cantidad * c.gramos_por_unidad
         -- «2 cebollas» o «2 unidades de cebolla»: peso medio estimado del alimento.
         WHEN c.unidad IS NULL OR c.unidad = 'unidad' THEN c.cantidad * a.gramos_unidad
+        -- Con más de cuatro envases suelen ser individuales («15 paquetes de galletas»).
+        WHEN c.unidad = 'envase' AND c.cantidad <= 4 THEN c.cantidad * a.gramos_envase
     END AS gramos
 ) AS peso;
 

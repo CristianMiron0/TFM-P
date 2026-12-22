@@ -11,7 +11,7 @@ El problema, la persona usuaria y la primera versión están en [proyecto.md](..
 | Capa | Dónde | Contenido |
 |---|---|---|
 | Silver | `data/silver/*.csv` → esquema `silver` | Una tabla por fuente, ya limpia |
-| Reglas del equipo | `data/reglas/*.csv` → esquema `silver` | 277 alimentos, 25 unidades y 14 alérgenos, con sus sinónimos, y el grupo de 65 secciones de la tienda |
+| Reglas del equipo | `data/reglas/*.csv` → esquema `silver` | 333 alimentos, 30 unidades y 14 alérgenos, con sus sinónimos, y el grupo de 65 secciones de la tienda |
 | Modelo | esquema `modelo` | Entidades relacionadas con claves |
 | Gold | esquema `gold` | `producto`, `receta` y `receta_ingrediente`, además de `validacion` y `cobertura` |
 
@@ -64,10 +64,18 @@ Para comparar nombres se quitan acentos, plurales y adjetivos como «picada» o 
 | Líneas en silver | 74.782 |
 | Títulos retirados («Para el relleno») | 165 |
 | Líneas en gold | 74.617 |
-| Con alimento reconocido | 59.583 (79,9 %) |
-| Con alimento y gramos | 47.383 (63,5 %) |
+| Con alimento reconocido | 62.176 (83,3 %) |
+| Con alimento y gramos | 50.821 (68,1 %) |
 
 Las no reconocidas se conservan con su texto, para que la persona pueda leerlas.
+
+Los gramos salen del primer dato disponible, del más fiable al menos:
+
+1. **El peso escrito entre paréntesis.** «1 lata de tomate (500 gr)» son 500 g. Si dice «300 gr cada una», se multiplica por las latas.
+2. **La unidad.** Una cucharada son 12 g. Una taza son 200 g, salvo en seis alimentos ligeros o densos: una de harina son 140 g, según 95 líneas de receta que dan las dos medidas.
+3. **El peso de una pieza o de un envase típico** de ese alimento: una cebolla, 150 g; una lata de leche condensada, 380 g.
+
+Si el envase no tiene un tamaño habitual, o hay más de cuatro («15 paquetes de galletas»), la línea se queda sin gramos.
 
 ### De qué grupo es cada producto
 
@@ -79,9 +87,9 @@ El grupo (verdura, lácteo, pescado…) sirve para medir la variedad de una cest
 
 | | Productos | % |
 |---|---:|---:|
-| Grupo de su alimento | 7.152 | 24,2 |
-| Grupo de su sección | 14.418 | 48,8 |
-| Sin grupo: sobre todo platos preparados, postres, aperitivos y bebidas | 8.003 | 27,1 |
+| Grupo de su alimento | 7.321 | 24,8 |
+| Grupo de su sección | 14.261 | 48,2 |
+| Sin grupo: sobre todo platos preparados, postres, aperitivos y bebidas | 7.991 | 27,0 |
 
 La columna `origen_grupo` guarda cuál de los dos se usó. Un grupo de sección no sirve para unir con recetas, porque «lácteo» no dice si es leche o queso.
 
@@ -91,13 +99,14 @@ El alimento se busca primero en la denominación legal, porque el nombre comerci
 
 ## De dónde sale la nutrición de una receta
 
-BEDCA todavía no está cargada (ver [Pendiente](#limitaciones-y-pendiente)). Mientras tanto, cada alimento usa la **mediana** de los productos que son ese alimento: 166 de AESAN y 77 de Open Food Facts. La mediana es el valor central, y un producto mal etiquetado apenas la mueve.
+BEDCA todavía no está cargada (ver [Pendiente](#limitaciones-y-pendiente)). Mientras tanto, cada alimento usa la **mediana** de los productos que son ese alimento: 171 de AESAN y 88 de Open Food Facts. La mediana es el valor central, y un producto mal etiquetado apenas la mueve.
 
-Se revisaron todas las medianas. Trece alimentos se dejaron sin dato porque la suya no era creíble. Por ejemplo, «sandía» daba 97 kcal porque muchos productos con ese nombre son golosinas.
+Se revisaron todas las medianas. Quince alimentos se dejaron sin dato porque la suya no era creíble. Por ejemplo, «sandía» daba 97 kcal porque muchos productos con ese nombre son golosinas.
 
-La nutrición por ración solo aparece si se cumplen dos condiciones, provisionales hasta la actividad 3:
+La nutrición por ración solo aparece si se cumplen tres condiciones, provisionales hasta la actividad 3:
 
 - Se ha podido calcular al menos el 80 % de los ingredientes, sin contar agua, sal, especias y hierbas.
+- Los ingredientes sin nutrición no pesan más del 20 % del total. Sin esta regla, una carne con tomate cuya carne no se reconoce mostraba 111 kcal: las del tomate. Afecta a 233 recetas, que ahora se quedan sin dato.
 - No pasa de 2.000 kcal por ración. Suelen ser masas o salsas cuya ficha indica «1 comensal».
 
 **Comprobación a mano.** «Compota de manzana y plátano», para una persona: una manzana de 180 g a 52,4 kcal son 94, y un plátano de 120 g a 122 kcal son 146. Suman 241 kcal con decimales, lo mismo que guarda `gold.receta`.
@@ -115,7 +124,7 @@ Las 18 comprobaciones cuentan filas incorrectas. Lo esperado es 0 en todas, y es
 | Rangos y coherencia de la nutrición | 4 | 0 |
 | Alérgenos: lo desconocido no aparece como revisado ni como lista vacía | 2 | 0 |
 
-Además, siete [pruebas automáticas](../../tests/test_base_datos.py) ejecutan todo el SQL con unas pocas filas inventadas cuyo resultado se conoce de antemano.
+Además, unas [pruebas automáticas](../../tests/test_base_datos.py) ejecutan todo el SQL con unas pocas filas inventadas cuyo resultado se conoce de antemano.
 
 Para ver los resultados en la base: `SELECT * FROM gold.validacion;` y `SELECT * FROM gold.cobertura;`.
 
@@ -123,13 +132,13 @@ Para ver los resultados en la base: `SELECT * FROM gold.validacion;` y `SELECT *
 |---|---:|---:|---:|
 | Productos con energía | 28.265 | 29.573 | 95,6 |
 | Productos con alérgenos declarados | 7.724 | 29.573 | 26,1 |
-| Productos con grupo de alimentos | 21.570 | 29.573 | 72,9 |
-| Productos asociados a un alimento | 7.152 | 29.573 | 24,2 |
+| Productos con grupo de alimentos | 21.582 | 29.573 | 73,0 |
+| Productos asociados a un alimento | 7.321 | 29.573 | 24,8 |
 | Recetas aptas para la primera versión | 6.386 | 12.412 | 51,5 |
-| Recetas aptas con nutrición por ración | 2.282 | 6.386 | 35,7 |
-| Recetas aptas con todos los ingredientes reconocidos | 2.102 | 6.386 | 32,9 |
+| Recetas aptas con nutrición por ración | 2.772 | 6.386 | 43,4 |
+| Recetas aptas con todos los ingredientes reconocidos | 2.761 | 6.386 | 43,2 |
 
-Que solo el 24 % de los productos tenga alimento es esperable: una pizza o unas galletas rellenas no son un ingrediente de receta.
+Que solo el 25 % de los productos tenga alimento es esperable: una pizza o unas galletas rellenas no son un ingrediente de receta.
 
 ## Muestra de gold
 
@@ -137,9 +146,9 @@ Que solo el 24 % de los productos tenga alimento es esperable: una pizza o unas 
 
 | titulo | minutos | comensales | cobertura_nutricion | kcal_racion | alergenos_detectados | alergenos_revisados |
 |---|---:|---:|---:|---:|---|---|
-| Budín de naranja en licuadora | 45 | 10 | 1,00 | 348 | gluten, huevo, leche | sí |
+| Budín de naranja en licuadora | 45 | 10 | 1,00 | 347 | gluten, huevo, leche | sí |
 | Sopa de champiñones | 45 | 2 | 1,00 | 137 | apio, gluten | sí |
-| Ensalada de naranja y queso fresco | 15 | 1 | 0,60 | | pescado | no |
+| Ensalada de naranja y queso fresco | 15 | 1 | 0,80 | 538 | pescado | no |
 
 La tercera enseña por qué hacen falta las dos últimas columnas: lleva queso, pero esa línea no se reconoció y falta la leche. La lista puede estar incompleta, y `alergenos_revisados` lo avisa.
 
@@ -157,22 +166,22 @@ Esperado: recetas revisadas, de 30 minutos o menos, con lo que falta. Obtenido:
 
 | titulo | minutos | tengo | necesito | me_falta |
 |---|---:|---:|---:|---|
+| Mantequilla aromatizada con especias | 30 | 2 | 3 | margarina |
 | Hogao colombiano | 15 | 2 | 3 | tomate |
 | Hamburguesas vegetarianas de lentejas | 30 | 2 | 3 | lenteja cocida |
-| Salsa roja para carnitas | 15 | 2 | 3 | tomate |
-| Crema de auyama muy fácil | 30 | 2 | 3 | calabaza |
-| Espaguetis a la mantequilla | 30 | 3 | 5 | mantequilla, queso rallado |
+| Salsa de tomates asados | 15 | 2 | 3 | tomate |
+| Salsa de chile habanero cremosa | 15 | 2 | 3 | aceite de girasol |
 
 Se cumple. También muestra dos mejoras: las salsas salen arriba porque tienen pocos ingredientes, y el tomate triturado no se ofrece como sustituto del fresco.
 
 **2. ¿Cuánto necesito de los espaguetis a la mantequilla si somos tres?**
-Esperado: gramos por ingrediente. Obtenido en parte: 60 g de queso rallado y 45 g de cebolla, pero nada para «1 paquete de Espaguetis». Un paquete no tiene un peso fijo y no se inventa.
+Esperado: gramos por ingrediente. Obtenido casi entero: 300 g de pasta (un paquete típico son 500 g y la receta es para cinco), 60 g de queso rallado y 45 g de cebolla. «1 barra de Mantequilla» se queda sin gramos, porque una barra no tiene un peso fijo y no se inventa.
 
 **3. ¿Qué tomates fritos declaran menos azúcar?**
-Esperado: una lista ordenada con los alérgenos conocidos. Obtenido: de 4,1 a 4,5 g por 100 g, los cinco con alérgenos «no consta».
+Esperado: una lista ordenada con los alérgenos conocidos. Obtenido: de 3,2 a 4,4 g por 100 g, los cinco con alérgenos «no consta».
 
 **4. ¿Qué recetas usan más grupos de alimentos?**
-Esperado: las más variadas, para el primer objetivo. Obtenido: la empanada gallega de xoubas, con diez grupos, y el solomillo con hojaldre y manzana y una tarta, con nueve. Que salga una tarta indica que contar grupos no basta para medir variedad.
+Esperado: las más variadas, para el primer objetivo. Obtenido: la empanada gallega de xoubas, con diez grupos, y cuatro recetas con nueve, entre ellas una pasta frola, que es una tarta de membrillo. Que salga una tarta indica que contar grupos no basta para medir variedad.
 
 ## Qué usará cada fase
 
@@ -185,7 +194,7 @@ Esperado: las más variadas, para el primer objetivo. Obtenido: la empanada gall
 ## Limitaciones y pendiente
 
 - **Alérgenos:** sirven para descartar recetas y productos, nunca para garantizar que son seguros. Open Food Facts los tiene en una cuarta parte de los productos y puede estar incompleto: hay una galleta que declara huevo y no gluten.
-- **Los pesos son estimaciones del equipo:** los de `data/reglas/` (una cebolla, 150 g; una cucharada, 12 g) necesitan revisión.
+- **Los pesos son estimaciones del equipo:** los de `data/reglas/` (una cebolla, 150 g; una cucharada, 12 g; un paquete de pasta, 500 g) necesitan revisión.
 - **La nutrición supone el alimento tal como se vende.** No descuenta pieles ni huesos, ni el aceite de freír que no se consume.
 - **Aves y pan apenas tienen recetas aptas** (1 y 47), porque la fuente de tiempos casi no las incluye.
 - **BEDCA:** falta que quien tenga la copia autorizada ejecute su cuaderno. Después se añadirá como fuente preferente de los alimentos.

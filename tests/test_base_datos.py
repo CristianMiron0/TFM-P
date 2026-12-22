@@ -19,6 +19,45 @@ def test_lee_cantidad_unidad_y_alimento(conexion, tablas):
         (5, None, None), (6, "leche", None), (7, "cebolla", 75)]
 
 
+@pytest.mark.parametrize("texto, alimento, gramos", [
+    ("2 latas de leche condensada", "leche condensada", 760),
+    # Con muchos envases, lo normal es que sean individuales: no se estima.
+    ("15 paquetes de galletas", "galleta", None),
+    ("2 tazas de harina", "harina de trigo", 280),
+    ("2 tazas de leche", "leche", 400),
+    # El peso escrito manda sobre el estimado, y es el de toda la línea salvo que diga «cada».
+    ("1 lata de tomate (500 gr)", "tomate", 500),
+    ("2 latas de tomate (de 300 gr cada una)", "tomate", 600),
+    ("1 pieza de lomo de cerdo (1,5 kg aprox)", "cerdo", 1500),
+    ("300 gramos de arroz (150 g de cada tipo)", "arroz", 300),
+])
+def test_peso_de_envases_tazas_y_parentesis(conexion, tablas, texto, alimento, gramos):
+    with tablas["receta_lineas"].open("a", encoding="utf-8") as fichero:
+        fichero.write(f"1;8;{texto}\n")
+    base_datos.construir(conexion, tablas)
+    assert filas(conexion, """SELECT alimento, gramos::float FROM gold.receta_ingrediente
+                              WHERE linea = 8""") == [(alimento, gramos)]
+
+
+def test_sin_el_ingrediente_que_mas_pesa_no_hay_nutricion(conexion, tablas):
+    # Cinco líneas de arroz y una carne desconocida: el 83 % de los ingredientes, medio peso.
+    with tablas["aesan_productos"].open("a", encoding="utf-8") as fichero:
+        for numero in range(3):
+            fichero.write(f"{8000000000000 + numero};ARROZ;;ARROZ;;C;S;1500;350;1;0.2;78;0;7;0;True\n")
+    with tablas["receta_lineas"].open("a", encoding="utf-8") as fichero:
+        for receta, gramos in ((2, 500), (3, 50)):
+            fichero.writelines(f"{receta};{linea};100 g de arroz\n" for linea in range(1, 6))
+            fichero.write(f"{receta};6;{gramos} g de carne misteriosa\n")
+    with tablas["recetas"].open("a", encoding="utf-8") as fichero:
+        fichero.write("3;Con poca carne;C;S;x;x;http://c;20;5;True\n")
+    texto = tablas["recetas"].read_text(encoding="utf-8")
+    tablas["recetas"].write_text(texto.replace("http://b;;", "http://b;20;5"), encoding="utf-8")
+    base_datos.construir(conexion, tablas)
+    assert filas(conexion, """SELECT receta_id, cobertura_nutricion::float, kcal_racion::int
+                              FROM gold.receta WHERE receta_id > 1 ORDER BY 1""") == [
+        (2, 0.83, None), (3, 0.83, 350)]
+
+
 def test_un_producto_es_una_fila_y_no_mezcla_etiquetas(conexion, tablas):
     base_datos.construir(conexion, tablas)
     assert filas(conexion, """SELECT nombre, energia_kcal::int, origen_nutricion,

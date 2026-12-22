@@ -67,7 +67,7 @@ El diagrama muestra el esquema `modelo`. `unidad_alias` no aparece porque solo t
 | Receta y línea | uno a muchos | Clave formada por receta y número de línea |
 | Producto y alérgeno | uno a muchos | En gold se agrupan en una lista antes de unir |
 
-Recetas y productos no se unen entre sí directamente. Sería una relación de muchos a muchos: 889 líneas con «patata» por 115 productos que son patatas darían más de 100.000 filas. Se pasa siempre por `alimento`.
+Recetas y productos no se unen entre sí directamente. Sería una relación de muchos a muchos: 904 líneas con «patata» por 116 productos que son patatas darían más de 100.000 filas. Se pasa siempre por `alimento`.
 
 **Normalización.** `modelo` guarda cada dato una sola vez, y así la base puede vigilar las relaciones. `gold` repite a propósito el nombre del alimento o el grupo, para que la web y los análisis lean una tabla sin hacer uniones.
 
@@ -125,7 +125,7 @@ No hay sal por ración: las recetas dicen «una pizca» o «al gusto» y el resu
 | `texto` | texto | La línea original | no | RecetasDeLaAbuel@ |
 | `alimento_id`, `alimento`, `grupo` | entero, texto | Alimento reconocido | sí | Reglas del equipo |
 | `cantidad`, `unidad` | número, texto | Lo que dice la línea | sí | Leído del texto |
-| `gramos` | número | Peso estimado para toda la receta | sí | Cantidad × gramos de la unidad o de la pieza |
+| `gramos` | número | Peso estimado para toda la receta | sí | El escrito entre paréntesis o, si no hay, cantidad × gramos de la unidad, de la pieza o del envase |
 | `gramos_por_persona` | número | Para ajustar a otros comensales | sí | `gramos` ÷ `comensales` |
 | `es_basico` | sí/no | Agua, sal, especias o hierbas: no cuentan como falta | no | Grupo del alimento |
 
