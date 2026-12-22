@@ -64,6 +64,7 @@ class PeticionRecetas(BaseModel):
     """Lo que la persona tiene y necesita. Llega en cada petición y no se guarda."""
 
     alimentos: list[str] = Field(max_length=200)
+    grupos: list[str] = Field(default=[], max_length=200)
     minutos: int | None = Field(default=None, gt=0)
     alergias: list[Alergeno] = []
     objetivo: Literal["ninguno", "variedad"] = "variedad"

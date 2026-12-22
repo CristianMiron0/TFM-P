@@ -11,10 +11,14 @@ OBJETIVOS = {
 }
 
 
-def proponer(candidatas, alimentos, objetivo="variedad", limite=30):
-    """Devuelve las recetas con lo que se tiene, lo que falta y los grupos que añaden."""
+def proponer(candidatas, alimentos, objetivo="variedad", grupos=(), limite=30):
+    """Devuelve las recetas con lo que se tiene, lo que falta y los grupos que añaden.
+
+    «grupos» son los de toda la cesta: un yogur de limón no es ingrediente de ninguna
+    receta, pero quien lo lleva ya tiene un lácteo.
+    """
     disponibles = set(alimentos)
-    grupos_en_cesta = {
+    grupos_en_cesta = set(grupos) | {
         i["grupo"] for receta in candidatas for i in receta["ingredientes"]
         if i["alimento"] in disponibles}
 

@@ -70,11 +70,32 @@ ANALYZE silver.aesan_productos, silver.off_productos, silver.receta_lineas, mode
 -- ------------------------------------------------------ productos
 -- AESAN manda. Open Food Facts se une por código de barras, uno a uno, y aporta la
 -- nutrición completa solo cuando AESAN no da ningún valor: no se mezclan dos etiquetas.
+--
+-- El alimento se busca primero en la denominación legal. El nombre comercial es menos
+-- fiable: «CAMPOFRIO LECHE» son salchichas y «AHIMSA SALCHICHA» es vegetal. Por eso no se
+-- usa en las categorías donde engaña ni cuando contradice a una sección clara de la tienda.
+--
+-- El grupo es el del alimento. Si no se sabe qué alimento es, sale de la sección de la
+-- tienda («Quesos madurados» es lácteo). Un grupo así no dice qué alimento es, y por eso
+-- no sirve para unir el producto con una receta.
 INSERT INTO modelo.producto
+WITH categoria AS MATERIALIZED (
+    -- Una regla con palabras gana a la general, y entre dos con palabras gana la que deja
+    -- el grupo vacío: ante la duda, no se asigna.
+    SELECT DISTINCT ON (a.ean) a.ean, c.grupo
+    FROM silver.aesan_productos AS a
+    JOIN silver.reglas_categorias AS c USING (subcategoria)
+    WHERE c.contiene IS NULL
+       OR modelo.simplificar(concat_ws(' ', a.nombre, a.denominacion_legal)) ~ c.contiene
+    ORDER BY a.ean, c.contiene IS NULL, c.grupo NULLS FIRST, c.contiene
+)
 SELECT a.ean,
        COALESCE(a.nombre, a.denominacion_legal, o.nombre, 'Producto sin nombre'),
        a.marca, a.categoria, a.subcategoria,
-       COALESCE(por_denominacion.alimento_id, por_nombre.alimento_id),
+       alimento.alimento_id,
+       COALESCE(alimento.grupo, c.grupo),
+       CASE WHEN alimento.grupo IS NOT NULL THEN 'alimento'
+            WHEN c.grupo IS NOT NULL THEN 'categoría' END,
        CASE WHEN o.nutriscore IN ('a', 'b', 'c', 'd', 'e') THEN o.nutriscore END,
        n.origen, n.energia_kcal, n.grasa_g, n.saturadas_g, n.hidratos_g,
        n.azucares_g, n.proteinas_g, n.sal_g
@@ -82,8 +103,22 @@ FROM silver.aesan_productos AS a
 LEFT JOIN silver.off_productos AS o USING (ean)
 LEFT JOIN modelo.alimento_alias AS por_denominacion
        ON por_denominacion.clave = modelo.clave(a.denominacion_legal)
-LEFT JOIN modelo.alimento_alias AS por_nombre
+LEFT JOIN categoria AS c USING (ean)
+LEFT JOIN (
+    SELECT l.clave, l.alimento_id, f.grupo
+    FROM modelo.alimento_alias AS l JOIN modelo.alimento AS f USING (alimento_id)
+) AS por_nombre
        ON por_nombre.clave = modelo.clave(replace(a.nombre, a.marca, ''))
+      AND a.subcategoria NOT IN ('Alternativa vegetal', 'Platos preparados',
+                                 'Crema de cacao y cremas de frutos secos')
+      AND NOT (c.grupo IN ('carne', 'lacteo', 'dulce') AND por_nombre.grupo <> c.grupo)
+LEFT JOIN modelo.alimento AS encontrado
+       ON encontrado.alimento_id = COALESCE(por_denominacion.alimento_id, por_nombre.alimento_id)
+-- Un bote de «garbanzos» está cocido aunque la etiqueta no lo diga: lo dice su sección.
+LEFT JOIN modelo.alimento
+       ON alimento.nombre = CASE WHEN a.subcategoria = 'Legumbres cocidas'
+                                 THEN regexp_replace(encontrado.nombre, ' sec([oa])$', ' cocid\1')
+                                 ELSE encontrado.nombre END
 LEFT JOIN LATERAL (
     SELECT 'AESAN' AS origen, a.energia_kcal, a.grasa_g, a.saturadas_g, a.hidratos_g,
            a.azucares_g, a.proteinas_g, a.sal_g

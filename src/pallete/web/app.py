@@ -60,7 +60,7 @@ def buscar_productos(
 def proponer_recetas(peticion: PeticionRecetas, datos: Datos):
     candidatas = datos.recetas_candidatas(
         peticion.alimentos, peticion.minutos, peticion.alergias)
-    return proponer(candidatas, peticion.alimentos, peticion.objetivo)
+    return proponer(candidatas, peticion.alimentos, peticion.objetivo, peticion.grupos)
 
 
 @app.get("/api/recetas/{receta_id}", response_model=Receta)

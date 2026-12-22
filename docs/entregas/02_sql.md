@@ -11,7 +11,7 @@ El problema, la persona usuaria y la primera versión están en [proyecto.md](..
 | Capa | Dónde | Contenido |
 |---|---|---|
 | Silver | `data/silver/*.csv` → esquema `silver` | Una tabla por fuente, ya limpia |
-| Reglas del equipo | `data/reglas/*.csv` → esquema `silver` | 240 alimentos, 25 unidades y 14 alérgenos, con sus sinónimos |
+| Reglas del equipo | `data/reglas/*.csv` → esquema `silver` | 277 alimentos, 25 unidades y 14 alérgenos, con sus sinónimos, y el grupo de 65 secciones de la tienda |
 | Modelo | esquema `modelo` | Entidades relacionadas con claves |
 | Gold | esquema `gold` | `producto`, `receta` y `receta_ingrediente`, además de `validacion` y `cobertura` |
 
@@ -28,9 +28,9 @@ El diagrama, las relaciones y el diccionario están en [modelo_datos.md](../mode
 | 5 | [04_validar_gold.sql](../../sql/04_validar_gold.sql) | Comprueba el resultado y mide la cobertura |
 | 6 | [05_consultas_ejemplo.sql](../../sql/05_consultas_ejemplo.sql) | Responde a los usos de la web |
 
-Los pasos 1 a 5 se ejecutan con `python -m pallete.base_datos` (unos 15 segundos). Python solo carga ficheros y coordina; todas las transformaciones están en SQL.
+Los pasos 1 a 5 se ejecutan con `python -m pallete.base_datos` (unos 20 segundos). Python solo carga ficheros y coordina; todas las transformaciones están en SQL.
 
-**Repetir no duplica.** Cada ejecución reconstruye todo dentro de una transacción: o termina bien entera, o la base se queda como estaba. Se ha ejecutado dos veces sobre la misma base y otra desde cero en Docker. Las tres tablas gold salieron idénticas.
+**Repetir no duplica.** Cada ejecución reconstruye todo dentro de una transacción: o termina bien entera, o la base se queda como estaba. Se ha ejecutado dos veces seguidas y las tres tablas gold salieron idénticas.
 
 ## Las dos uniones importantes
 
@@ -64,14 +64,34 @@ Para comparar nombres se quitan acentos, plurales y adjetivos como «picada» o 
 | Líneas en silver | 74.782 |
 | Títulos retirados («Para el relleno») | 165 |
 | Líneas en gold | 74.617 |
-| Con alimento reconocido | 59.034 (79,1 %) |
-| Con alimento y gramos | 46.997 (63,0 %) |
+| Con alimento reconocido | 59.583 (79,9 %) |
+| Con alimento y gramos | 47.383 (63,5 %) |
 
 Las no reconocidas se conservan con su texto, para que la persona pueda leerlas.
 
+### De qué grupo es cada producto
+
+El grupo (verdura, lácteo, pescado…) sirve para medir la variedad de una cesta. Se decide en este orden:
+
+1. **El de su alimento**, si se conoce. «MUSCLOS EN ESCABETX» es `mejillón en conserva`: marisco.
+2. **El de su sección en la tienda**, si no. Un yogur de limón no es ingrediente de ninguna receta, pero está en «Yogures»: lácteo.
+3. **Ninguno**, ante la duda. Un yogur de soja o un cóctel de frutos secos y maíz se quedan vacíos.
+
+| | Productos | % |
+|---|---:|---:|
+| Grupo de su alimento | 7.152 | 24,2 |
+| Grupo de su sección | 14.418 | 48,8 |
+| Sin grupo: sobre todo platos preparados, postres, aperitivos y bebidas | 8.003 | 27,1 |
+
+La columna `origen_grupo` guarda cuál de los dos se usó. Un grupo de sección no sirve para unir con recetas, porque «lácteo» no dice si es leche o queso.
+
+**Revisión a mano.** Se leyeron 200 productos con grupo elegidos al azar. El grupo era incorrecto o dudoso en dos: una gamba que la propia fuente describe como hamburguesa y una banderilla con boquerón clasificada como verdura. También apareció un bote de garbanzos cocidos tomado por secos. Eran 42 legumbres en ese caso y se corrigieron con una regla.
+
+El alimento se busca primero en la denominación legal, porque el nombre comercial engaña más: «CAMPOFRIO LECHE» son salchichas. Por eso no se usa cuando contradice a la sección, ni en platos preparados ni en alternativas vegetales.
+
 ## De dónde sale la nutrición de una receta
 
-BEDCA todavía no está cargada (ver [Pendiente](#limitaciones-y-pendiente)). Mientras tanto, cada alimento usa la **mediana** de los productos que son ese alimento: 138 de AESAN y 70 de Open Food Facts. La mediana es el valor central, y un producto mal etiquetado apenas la mueve.
+BEDCA todavía no está cargada (ver [Pendiente](#limitaciones-y-pendiente)). Mientras tanto, cada alimento usa la **mediana** de los productos que son ese alimento: 166 de AESAN y 77 de Open Food Facts. La mediana es el valor central, y un producto mal etiquetado apenas la mueve.
 
 Se revisaron todas las medianas. Trece alimentos se dejaron sin dato porque la suya no era creíble. Por ejemplo, «sandía» daba 97 kcal porque muchos productos con ese nombre son golosinas.
 
@@ -84,17 +104,18 @@ La nutrición por ración solo aparece si se cumplen dos condiciones, provisiona
 
 ## Controles de calidad
 
-Las 16 comprobaciones cuentan filas incorrectas. Lo esperado es 0 en todas, y es lo obtenido. Si una falla, la carga se detiene.
+Las 18 comprobaciones cuentan filas incorrectas. Lo esperado es 0 en todas, y es lo obtenido. Si una falla, la carga se detiene.
 
 | Qué se comprueba | Comprobaciones | Errores |
 |---|---:|---:|
 | Claves sin repetir en las tres tablas | 3 | 0 |
 | Recuentos iguales antes y después de unir | 3 | 0 |
 | Relaciones y campos obligatorios | 4 | 0 |
+| Grupos: coinciden con el alimento y existen | 2 | 0 |
 | Rangos y coherencia de la nutrición | 4 | 0 |
 | Alérgenos: lo desconocido no aparece como revisado ni como lista vacía | 2 | 0 |
 
-Además, seis [pruebas automáticas](../../tests/test_base_datos.py) ejecutan todo el SQL con unas pocas filas inventadas cuyo resultado se conoce de antemano.
+Además, siete [pruebas automáticas](../../tests/test_base_datos.py) ejecutan todo el SQL con unas pocas filas inventadas cuyo resultado se conoce de antemano.
 
 Para ver los resultados en la base: `SELECT * FROM gold.validacion;` y `SELECT * FROM gold.cobertura;`.
 
@@ -102,12 +123,13 @@ Para ver los resultados en la base: `SELECT * FROM gold.validacion;` y `SELECT *
 |---|---:|---:|---:|
 | Productos con energía | 28.265 | 29.573 | 95,6 |
 | Productos con alérgenos declarados | 7.724 | 29.573 | 26,1 |
-| Productos asociados a un alimento | 5.402 | 29.573 | 18,3 |
+| Productos con grupo de alimentos | 21.570 | 29.573 | 72,9 |
+| Productos asociados a un alimento | 7.152 | 29.573 | 24,2 |
 | Recetas aptas para la primera versión | 6.386 | 12.412 | 51,5 |
-| Recetas aptas con nutrición por ración | 2.198 | 6.386 | 34,4 |
-| Recetas aptas con todos los ingredientes reconocidos | 1.985 | 6.386 | 31,1 |
+| Recetas aptas con nutrición por ración | 2.282 | 6.386 | 35,7 |
+| Recetas aptas con todos los ingredientes reconocidos | 2.102 | 6.386 | 32,9 |
 
-Que solo el 18 % de los productos tenga alimento es esperable: una pizza o unas galletas rellenas no son un ingrediente de receta.
+Que solo el 24 % de los productos tenga alimento es esperable: una pizza o unas galletas rellenas no son un ingrediente de receta.
 
 ## Muestra de gold
 
@@ -115,18 +137,18 @@ Que solo el 18 % de los productos tenga alimento es esperable: una pizza o unas 
 
 | titulo | minutos | comensales | cobertura_nutricion | kcal_racion | alergenos_detectados | alergenos_revisados |
 |---|---:|---:|---:|---:|---|---|
-| Budín de naranja en licuadora | 45 | 10 | 1,00 | 349 | gluten, huevo, leche | sí |
-| Sopa de champiñones | 45 | 2 | 1,00 | 138 | apio, gluten | sí |
-| Ensalada de naranja y queso fresco | 15 | 1 | 0,60 | | | no |
+| Budín de naranja en licuadora | 45 | 10 | 1,00 | 348 | gluten, huevo, leche | sí |
+| Sopa de champiñones | 45 | 2 | 1,00 | 137 | apio, gluten | sí |
+| Ensalada de naranja y queso fresco | 15 | 1 | 0,60 | | pescado | no |
 
-La tercera enseña por qué hacen falta las dos últimas columnas: lleva queso, pero esa línea no se reconoció. La lista vacía no significa que no tenga alérgenos, y `alergenos_revisados` lo avisa.
+La tercera enseña por qué hacen falta las dos últimas columnas: lleva queso, pero esa línea no se reconoció y falta la leche. La lista puede estar incompleta, y `alergenos_revisados` lo avisa.
 
 `gold.producto`:
 
-| nombre | alimento | energia_kcal | nutriscore | alergenos_declarados |
-|---|---|---:|---|---|
-| HACENDADO CALDO POLLO | caldo de pollo | 5 | b | apio |
-| MILSANI YOGUR SABORES FRESA / LIMON / PINA | | 39 | a | leche |
+| nombre | alimento | grupo | origen_grupo | energia_kcal | nutriscore | alergenos_declarados |
+|---|---|---|---|---:|---|---|
+| HACENDADO CALDO POLLO | caldo de pollo | salsa | alimento | 5 | b | apio |
+| MILSANI YOGUR SABORES FRESA / LIMON / PINA | | lacteo | categoría | 39 | a | leche |
 
 ## Consultas para los usos definidos
 
@@ -150,7 +172,7 @@ Esperado: gramos por ingrediente. Obtenido en parte: 60 g de queso rallado y 45 
 Esperado: una lista ordenada con los alérgenos conocidos. Obtenido: de 4,1 a 4,5 g por 100 g, los cinco con alérgenos «no consta».
 
 **4. ¿Qué recetas usan más grupos de alimentos?**
-Esperado: las más variadas, para el primer objetivo. Obtenido: la empanada gallega de xoubas, el solomillo con hojaldre y manzana y una tarta, con nueve grupos. Que salga una tarta indica que contar grupos no basta para medir variedad.
+Esperado: las más variadas, para el primer objetivo. Obtenido: la empanada gallega de xoubas, con diez grupos, y el solomillo con hojaldre y manzana y una tarta, con nueve. Que salga una tarta indica que contar grupos no basta para medir variedad.
 
 ## Qué usará cada fase
 

@@ -19,6 +19,7 @@ TABLAS = {
     "recetas": rutas.SILVER / "recetas.csv",
     "receta_lineas": rutas.SILVER / "receta_lineas.csv",
     "reglas_alimentos": rutas.REGLAS / "alimentos.csv",
+    "reglas_categorias": rutas.REGLAS / "categorias.csv",
     "reglas_unidades": rutas.REGLAS / "unidades.csv",
     "reglas_alergenos": rutas.REGLAS / "alergenos.csv",
 }

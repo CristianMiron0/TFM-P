@@ -1,0 +1,107 @@
+subcategoria;contiene;grupo
+Leche líquida;;lacteo
+Leche líquida;\ysoja|\ysoya|yogur vegetal|ygr vegetal|bebida vegetal|bebida 100% vegetal|bebida de (avena|almendra|arroz|coco)|especialidad vegetal|vegetal fermentado|a base de (coco|almendra)|grasa vegetal|vegan;
+Batidos;;lacteo
+Batidos;\ysoja|\ysoya|yogur vegetal|ygr vegetal|bebida vegetal|bebida 100% vegetal|bebida de (avena|almendra|arroz|coco)|especialidad vegetal|vegetal fermentado|a base de (coco|almendra)|grasa vegetal|vegan;
+Leche condensada;;lacteo
+Leche condensada;\ysoja|\ysoya|yogur vegetal|ygr vegetal|bebida vegetal|bebida 100% vegetal|bebida de (avena|almendra|arroz|coco)|especialidad vegetal|vegetal fermentado|a base de (coco|almendra)|grasa vegetal|vegan;
+Leche en polvo (no incluye de fórmula o crecimiento);;lacteo
+Leche en polvo (no incluye de fórmula o crecimiento);\ysoja|\ysoya|yogur vegetal|ygr vegetal|bebida vegetal|bebida 100% vegetal|bebida de (avena|almendra|arroz|coco)|especialidad vegetal|vegetal fermentado|a base de (coco|almendra)|grasa vegetal|vegan;
+Yogures (con sabores, líquido, con frutas, azucarados, naturales, griego);;lacteo
+Yogures (con sabores, líquido, con frutas, azucarados, naturales, griego);\ysoja|\ysoya|yogur vegetal|ygr vegetal|bebida vegetal|bebida 100% vegetal|bebida de (avena|almendra|arroz|coco)|especialidad vegetal|vegetal fermentado|a base de (coco|almendra)|grasa vegetal|vegan;
+Queso fresco tipo petit;;lacteo
+Queso fresco tipo petit;\ysoja|\ysoya|yogur vegetal|ygr vegetal|bebida vegetal|bebida 100% vegetal|bebida de (avena|almendra|arroz|coco)|especialidad vegetal|vegetal fermentado|a base de (coco|almendra)|grasa vegetal|vegan;
+Nata (montada y líquida);;lacteo
+Nata (montada y líquida);\ysoja|\ysoya|yogur vegetal|ygr vegetal|bebida vegetal|bebida 100% vegetal|bebida de (avena|almendra|arroz|coco)|especialidad vegetal|vegetal fermentado|a base de (coco|almendra)|grasa vegetal|vegan;
+Quesos madurados (manchego, edam, bola, gouda, emmental, gruyere, etc);;lacteo
+Quesos madurados (manchego, edam, bola, gouda, emmental, gruyere, etc);\ysoja|\ysoya|yogur vegetal|ygr vegetal|bebida vegetal|bebida 100% vegetal|bebida de (avena|almendra|arroz|coco)|especialidad vegetal|vegetal fermentado|a base de (coco|almendra)|grasa vegetal|vegan;
+Queso fresco (ricotta, mozzarella, cabra, etc);;lacteo
+Queso fresco (ricotta, mozzarella, cabra, etc);\ysoja|\ysoya|yogur vegetal|ygr vegetal|bebida vegetal|bebida 100% vegetal|bebida de (avena|almendra|arroz|coco)|especialidad vegetal|vegetal fermentado|a base de (coco|almendra)|grasa vegetal|vegan;
+Queso rallado;;lacteo
+Queso rallado;\ysoja|\ysoya|yogur vegetal|ygr vegetal|bebida vegetal|bebida 100% vegetal|bebida de (avena|almendra|arroz|coco)|especialidad vegetal|vegetal fermentado|a base de (coco|almendra)|grasa vegetal|vegan;
+Queso fundido;;lacteo
+Queso fundido;\ysoja|\ysoya|yogur vegetal|ygr vegetal|bebida vegetal|bebida 100% vegetal|bebida de (avena|almendra|arroz|coco)|especialidad vegetal|vegetal fermentado|a base de (coco|almendra)|grasa vegetal|vegan;
+Queso untable;;lacteo
+Queso untable;\ysoja|\ysoya|yogur vegetal|ygr vegetal|bebida vegetal|bebida 100% vegetal|bebida de (avena|almendra|arroz|coco)|especialidad vegetal|vegetal fermentado|a base de (coco|almendra)|grasa vegetal|vegan;
+Pescado fresco y congelado;;pescado
+Pescado fresco y congelado;\y(gamb|langost|calamar|pulp|sepia|chipiron|mejillon|almej|almendra de mar|berberech|navaja|zamburi|vieira|marisc|cangrej|bogavante|pota|potas|choco|cigala|necora|buey de mar|camaron|volandeira|caracol|percebe|ostra);marisco
+Pescado fresco y congelado;surimi|empanad|rebozad;
+Conservas de pescado;;pescado
+Conservas de pescado;\y(gamb|langost|calamar|pulp|sepia|chipiron|mejillon|almej|almendra de mar|berberech|navaja|zamburi|vieira|marisc|cangrej|bogavante|pota|potas|choco|cigala|necora|buey de mar|camaron|volandeira|caracol|percebe|ostra);marisco
+Conservas de pescado;surimi;
+Pescado ahumado y salazones;;pescado
+Pescado ahumado y salazones;\y(gamb|langost|calamar|pulp|sepia|chipiron|mejillon|almej|almendra de mar|berberech|navaja|zamburi|vieira|marisc|cangrej|bogavante|pota|potas|choco|cigala|necora|buey de mar|camaron|volandeira|caracol|percebe|ostra);marisco
+Huevos frescos;;huevo
+Huevos procesados;;huevo
+Carne fresca y congelada;;carne
+Carne fresca y congelada;vegan|vegetarian|100% vegetal|\ytofu;
+Carne fresca marinadas y adobada;;carne
+Carne fresca marinadas y adobada;vegan|vegetarian|100% vegetal|\ytofu;
+Carne fresca preparada refrigerada o congelada;;carne
+Carne fresca preparada refrigerada o congelada;vegan|vegetarian|100% vegetal|\ytofu;
+Productos cárnicos curados-madurados;;carne
+Productos cárnicos curados-madurados;vegan|vegetarian|100% vegetal|\ytofu;
+Productos cárnicos cocidos;;carne
+Productos cárnicos cocidos;vegan|vegetarian|100% vegetal|\ytofu;
+Conservas de carne;;carne
+Conservas de carne;salmon|fabada|garbanzo|lenteja|vegan|vegetal;
+Fruta fresca;;fruta
+Frutas secas;;fruta
+Frutas secas;chufa|jengibre|coctel|cocktail|surtido|frutos secos;
+Fruta en almíbar;;fruta
+Verduras y hortalizas;;verdura
+Verduras y hortalizas;\y(patata|patate|papa|batata|boniato|yuca);tuberculo
+Verduras y hortalizas;^(?!.*(menestra|zanahoria|mezcla|salteado)).*\y(guisante|pesol|haba|habita|edamame|soja verde);legumbre
+Verduras y hortalizas;^(?!.*(seta|champi|salteado)).*\y(perejil|cilantro|hierbabuena|menta|albahaca|hierbas? aromatica|oregano|tomillo|romero|laurel|eneldo|cebollino)\y;hierba
+Verduras y hortalizas;\yalga|ensaladilla|(con|y) patata|menestra.*patata|para pure|pure pelado|judia.*patata|patata.*judia|mezcla.*patata|salteado;
+Conservas vegetales (incluye tomate triturado);;verdura
+Conservas vegetales (incluye tomate triturado);\y(patata|patate);tuberculo
+Conservas vegetales (incluye tomate triturado);^(?!.*(menestra|zanahoria|mezcla|salteado)).*\y(guisante|pesol|haba|habita|edamame|garbanzo|lenteja|alubia|judion);legumbre
+Conservas vegetales (incluye tomate triturado);fruta|zanahoria.*patata|patata.*zanahoria|ensaladilla;
+Legumbres secas;;legumbre
+Legumbres secas;arroz|quinoa;
+Legumbres cocidas;;legumbre
+Legumbres cocidas;arroz|quinoa;
+Frutos secos;;fruto seco
+Frutos secos;altramu|garbanzo|\yhaba;legumbre
+Frutos secos;\ypipa|girasol|sesamo|calabaza|\ychia|\ylino;semilla
+Frutos secos;maiz|palomita|crispet|coctel|cocktail|surtido|mezcla|barreja|aperitivo;
+Semillas;;semilla
+Arroces;;cereal
+Pasta seca;;cereal
+Pasta seca;garbanzo|lenteja|guisante|alubia|soja;
+Pasta fresca;;cereal
+Pasta fresca;pasta rellena|con relleno|rellen[ao]s? (de|con)|tortell|ravio|farcit;
+Harinas;;cereal
+Harinas;garbanzo|almorta;legumbre
+Harinas;mandioca|tapioca;tuberculo
+Harinas;almendra|\ycoco|soja;
+Pan fresco;;cereal
+Pan de molde;;cereal
+Pan tostado;;cereal
+Pan rallado;;cereal
+Otros cereales;;cereal
+Cereales adultos;;cereal
+Cereales niños;;cereal
+Cereales familia;;cereal
+Aceites;;grasa
+Mantequilla;;grasa
+Margarina;;grasa
+Tabletas de chocolate y coberturas postres;;dulce
+Chocolatinas y snacks;;dulce
+Bombones y trufas;;dulce
+Galletas dulces (barquillos, surtido, rellenas, tipo bizcocho, etc);;dulce
+Pastelería industrial (madalena, cruasán, pastelito, etc);;dulce
+Helados base leche y plantas;;dulce
+Helados base agua;;dulce
+Helados base yogur;;dulce
+Resto helados;;dulce
+Mermelada;;dulce
+Membrillo;;dulce
+Kétchup;;salsa
+Mayonesa;;salsa
+Mostaza;;salsa
+Salsa de soja;;salsa
+Tomate frito;;salsa
+Resto salsas;;salsa
+Miel;;azucar
