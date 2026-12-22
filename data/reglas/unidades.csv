@@ -1,0 +1,26 @@
+unidad;gramos;alias
+gramo;1;g|gr|grs|gramo|gramos
+kilogramo;1000;kg|kilo|kilos|kilogramo|kilogramos
+mililitro;1;ml|cc|ccs|mililitro|mililitros|centimetro cubico|centimetros cubicos
+centilitro;10;cl|centilitro|centilitros
+litro;1000;l|litro|litros
+libra;454;libra|libras
+onza;28;onza|onzas
+taza;200;taza|tazas
+vaso;200;vaso|vasos|vasito|vasitos
+copa;150;copa|copas
+cucharada;12;cucharada|cucharadas|cucharada sopera|cucharadas soperas|cda|cdas
+cucharadita;5;cucharadita|cucharaditas|cucharada postre|cucharadas postre|cucharada de postre|cucharadas de postre|cdta|cdtas|cucharita|cucharitas|cucharada pequena
+pizca;0.5;pizca|pizcas|pellizco|pellizcos
+chorro;10;chorro|chorros|chorrito|chorritos
+punado;30;punado|punados
+diente;5;diente|dientes
+rebanada;30;rebanada|rebanadas
+loncha;20;loncha|lonchas
+unidad;;unidad|unidades|pieza|piezas|unid|unids|ud|uds
+rama;;rama|ramas|ramita|ramitas|ramito|ramitos|ramillete|tallo|tallos
+hoja;;hoja|hojas
+manojo;;manojo|manojos
+trozo;;trozo|trozos|rodaja|rodajas|filete|filetes|lamina|laminas
+envase;;lata|latas|paquete|paquetes|bote|botes|tarro|tarros|sobre|sobres|bolsa|bolsas|botella|botellas|barra|barras|cubilete|cubiletes|caja|cajas|tableta|tabletas|cubo|cubos
+cabeza;;cabeza|cabezas
